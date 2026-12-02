@@ -19,18 +19,18 @@ body{background:#888}
 @media print{body{background:#fff}.page{margin:0}}
 
 /* header */
-.hd{display:flex;justify-content:space-between;align-items:flex-end;height:7mm;
-  border-bottom:1px solid var(--line);font-size:7.5pt;color:var(--muted)}
-.hd .nav{display:flex;gap:6mm}
-.hd .nav span{padding-bottom:2mm}
-.hd .nav .on{color:var(--navy);font-weight:700;border-bottom:2px solid var(--navy)}
-.hd .crumb{padding-bottom:2mm}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;height:11mm;
+  border-bottom:1px solid var(--line);font-size:15pt;color:var(--muted);white-space:nowrap}
+.hd .nav{display:flex;gap:5mm}
+.hd .nav span{padding-bottom:1.5mm}
+.hd .nav .on{color:var(--navy);font-weight:700;border-bottom:3px solid var(--navy)}
+.hd .crumb{padding-bottom:1.5mm}
 
 /* title */
-.tt{margin:7mm 0 6mm}
-.tt .k{font-size:9pt;font-weight:700;color:var(--navy2);letter-spacing:.02em;margin-bottom:1.5mm;
+.tt{margin:5mm 0 5mm}
+.tt .k{font-size:18pt;font-weight:700;color:var(--navy2);letter-spacing:.02em;margin-bottom:1.5mm;
   display:flex;align-items:center;gap:2mm}
-.tt .k::before{content:"";width:5mm;height:1.6mm;background:var(--lime);border-radius:1mm}
+.tt .k::before{content:"";width:8mm;height:2.4mm;background:var(--lime);border-radius:1mm}
 .tt h1{font-size:21pt;line-height:1.3;font-weight:800;color:var(--navy);letter-spacing:-.02em}
 .tt p{font-size:11pt;color:var(--muted);margin-top:1.5mm}
 
