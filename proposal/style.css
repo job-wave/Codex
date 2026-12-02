@@ -150,3 +150,5 @@ table.tt2 tr td:first-child{white-space:nowrap}
 .num.l{background:var(--lime);color:var(--navy)}
 .hbar{display:flex;border-radius:2mm;overflow:hidden;font-weight:700}
 .hbar>div{display:flex;align-items:center;justify-content:center}
+.orgl li{font-size:10.5pt;margin:2mm 0}
+table.fullh{height:100%}

@@ -176,7 +176,13 @@ R.append(page("imaging", 1, "02 교육과정 · 1일차 19:00–21:00", "02-2 �
   "첫인상, 목소리, 발표까지 저녁 2시간에 다듬습니다",
   "컨설턴트 3명이 이미지메이킹, 발성 훈련, 실전 발표를 함께 진행합니다", f"""
 <div class="grow" style="display:grid;grid-template-columns:1fr 84mm;gap:7mm">
-  <div class="grid g2" style="gap:4mm">{ic}</div>
+  <div style="display:flex;flex-direction:column;gap:4mm">
+    <div class="grid g2 grow" style="gap:4mm">{ic}</div>
+    <div class="grid g2" style="gap:4mm">
+      <div class="card dark"><div class="lbl">운영 방식</div><div class="sm" style="margin-top:1mm">3개조 × 10명, 조마다 컨설턴트 1명이 발표를 보고 즉석 코칭합니다</div></div>
+      <div class="card" style="border-color:var(--navy)"><div class="lbl">다음 날로 연결</div><div class="sm" style="margin-top:1mm">교정한 1분 자기소개가 2일차 모의면접의 첫 답변이 됩니다</div></div>
+    </div>
+  </div>
   <div style="display:flex;flex-direction:column;gap:4mm">
     {photo("i-020-098.jpg", "46mm")}
     <div style="padding-left:2mm">{tv}</div>
@@ -191,7 +197,8 @@ R.append(page("typelec", 1, "02 교육과정 · 2일차 10:00–12:00", "02-3 �
   "확대되는 AI역량면접을 60분 동안 집중해서 대비합니다",
   "이어서 오후 로테이션의 3가지 유형을 20분씩 정리합니다", f"""
 <div class="grow" style="display:grid;grid-template-columns:72mm 1fr;gap:7mm">
-  <div><div class="lbl" style="margin-bottom:2mm">세션 구성 (120분)</div>{sc}</div>
+  <div style="display:flex;flex-direction:column"><div class="lbl" style="margin-bottom:2mm">세션 구성 (120분)</div>{sc}
+    {photo("i-021-105.jpg", "100%", "flex:1;min-height:0;margin-top:2mm")}</div>
   <div style="display:flex;flex-direction:column;gap:5mm">
     <div class="lbl">AI역량면접 진행 예시</div>
     {steps([("1", "환경 점검", "카메라 · 조명 · 소음"), ("2", "기본 질문", "자기소개 · 지원동기"),
@@ -208,19 +215,21 @@ R.append(page("typelec", 1, "02 교육과정 · 2일차 10:00–12:00", "02-3 �
 R.append(S["rotation"])
 
 # ---------- 면접장 배치 ----------
-rooms = [("A", "인성 · 직무", "5명씩 2그룹 순차 진행", "var(--navy)"), ("B", "토론", "5명씩 2그룹 순차 진행", "var(--navy2)"), ("C", "PT", "개인 준비 후 순차 발표", "#7FA3CF")]
-rc = "".join(f'<div style="border:2px solid {c};border-radius:3mm;overflow:hidden;display:flex;flex-direction:column"><div style="background:{c};color:#fff;padding:3mm 5mm"><span style="font-size:8.5pt;opacity:.85">면접실 {r}</span><div style="font-size:15pt;font-weight:800">{n}</div></div><div style="padding:4mm 5mm;flex:1"><div class="b">면접관 1명 · 컨설턴트 1명</div><div class="note">{d}</div></div></div>' for r, n, d, c in rooms)
+rooms = [("A", "인성 · 직무", "5명씩 2그룹 순차 진행", "var(--navy)", ["STAR 구조 · 꼬리질문 대응", "직무 적합성"]),
+         ("B", "토론", "5명씩 2그룹 순차 진행", "var(--navy2)", ["역할 · 태도", "협업 · 경청"]),
+         ("C", "PT", "개인 준비 후 순차 발표", "#7FA3CF", ["구조화 · 3분 발표", "문제해결 · 질의응답"])]
+rc = "".join(f'<div style="border:2px solid {c};border-radius:3mm;overflow:hidden;display:flex;flex-direction:column"><div style="background:{c};color:#fff;padding:3mm 5mm"><span style="font-size:8.5pt;opacity:.85">면접실 {r}</span><div style="font-size:15pt;font-weight:800">{n}</div></div><div style="padding:4mm 5mm;flex:1"><div class="b">면접관 1명 · 컨설턴트 1명</div><div class="note">{d}</div><div class="lbl" style="margin-top:3mm">평가 포인트</div><ul class="dot sm">{"".join(f"<li>{x}</li>" for x in pts)}</ul></div></div>' for r, n, d, c, pts in rooms)
 R.append(page("rooms", 1, "02 교육과정 · 로테이션 공간", "02-3 면접 실전",
   "학생이 이동하고, 면접관은 자리를 지킵니다",
   "면접관이 같은 유형을 반복 평가해 30명 모두 같은 기준으로 평가받습니다", f"""
-<div class="grid g3" style="gap:6mm;height:52mm">{rc}</div>
+<div class="grid g3 grow" style="gap:6mm">{rc}</div>
 <div style="background:var(--bg);border-radius:2mm;padding:4mm;text-align:center;margin-top:4mm" class="sm">복도 · 공용 대기 구역 &nbsp;|&nbsp; 운영진 안내 &nbsp;|&nbsp; 강의실별 조 · 시간표 부착</div>
 <div class="grid g3" style="gap:6mm;margin-top:6mm">
   <div class="card" style="text-align:center"><div class="lbl">1조 이동</div><div style="font-size:16pt;font-weight:800;color:var(--navy)">A → B → C</div></div>
   <div class="card" style="text-align:center"><div class="lbl">2조 이동</div><div style="font-size:16pt;font-weight:800;color:var(--navy)">B → C → A</div></div>
   <div class="card" style="text-align:center"><div class="lbl">3조 이동</div><div style="font-size:16pt;font-weight:800;color:var(--navy)">C → A → B</div></div>
 </div>
-<div class="note" style="margin-top:auto">다른 조의 면접을 방해하지 않도록 이동 시간을 분리하고, 대기 학생은 별도 준비 공간에서 과제를 작성합니다</div>"""))
+<div class="note" style="margin-top:4mm">다른 조의 면접을 방해하지 않도록 이동 시간을 분리하고, 대기 학생은 별도 준비 공간에서 과제를 작성합니다</div>"""))
 
 # ---------- 스테이션별 운영 ----------
 st = [("스테이션 1", "인성 &amp; 직무", "var(--navy)", [(10, "평가 기준 안내 · 그룹별 준비"), (55, "A그룹 5명 · 면접 35 · 피드백 20"), (55, "B그룹 5명 · 면접 35 · 피드백 20")]),
@@ -314,7 +323,14 @@ R.append(page("farewell", 1, "02 교육과정 · 설문조사 · 귀가", "02-4 
   <div style="position:absolute;left:12%;right:12%;top:13.5mm;height:2px;background:var(--sky2)"></div>
   <div class="grid g4" style="gap:4mm">{gc}</div>
 </div>
-<div style="margin-top:18mm">
+<div class="lbl" style="margin:9mm 0 2mm">출발 전 확인 사항</div>
+<div class="grid g4" style="gap:4mm">
+  <div class="card fill"><span class="num">1</span><div class="b navy" style="margin-top:2mm">탑승 명단 대조</div><div class="note">조별 인원 확인 후 출발</div></div>
+  <div class="card fill"><span class="num">2</span><div class="b navy" style="margin-top:2mm">객실 · 분실물 확인</div><div class="note">퇴실 점검 · 분실물 보관</div></div>
+  <div class="card fill"><span class="num">3</span><div class="b navy" style="margin-top:2mm">기프트카드 지급</div><div class="note">전 과정 이수자 1인 1매</div></div>
+  <div class="card fill"><span class="num">4</span><div class="b navy" style="margin-top:2mm">사후관리 안내</div><div class="note">1주차 개인 리포트 · 2주차 첨삭</div></div>
+</div>
+<div style="margin-top:9mm">
   <div class="lbl" style="margin-bottom:2mm">캠프 종료 후 결과보고에 담는 내용</div>
   <div class="grid g4" style="gap:4mm">
     <div class="card dark" style="text-align:center"><b>출결 현황</b></div>

@@ -105,19 +105,21 @@ S["background"] = page("background", 0, "01 제안개요 · 제안 배경", "01-
     <div class="src">출처 비누랩스·에브리타임 조사, 연합뉴스 (2025)</div>
   </div>
 </div>
-<div style="display:flex;align-items:center;gap:4mm;margin:7mm 0">
+<div style="display:flex;align-items:center;gap:4mm;margin:6mm 0">
   <div style="flex:1;height:1px;background:var(--line)"></div><span class="chip line">그래서 이렇게 설계했습니다</span><div style="flex:1;height:1px;background:var(--line)"></div>
 </div>
-<div class="grid g2" style="gap:5mm">
+<div class="grid g2 grow" style="gap:5mm">
   <div class="card fill" style="display:flex;gap:5mm;align-items:center">
     <div class="big" style="font-size:22pt;white-space:nowrap">서류 3H</div>
-    <div class="sm">AI를 <b>도구로만</b> 쓰는 자소서 작성법과 컨설턴트 개별 점검으로, 면접에서 흔들리지 않는 <b>본인 경험 중심 서류</b>를 만듭니다.</div>
+    <div><div class="sm">AI를 <b>도구로만</b> 쓰는 자소서 작성법과 컨설턴트 개별 점검으로, 면접에서 흔들리지 않는 <b>본인 경험 중심 서류</b>를 만듭니다.</div>
+    <ul class="dot sm" style="margin-top:2mm"><li>AI 사용 원칙: 경험 · 수치는 본인이 확인</li><li>컨설턴트 1:1 점검 (1인 8분)</li><li>자소서 키워드 → 1분 자기소개 연결</li></ul></div>
   </div>
   <div class="card dark" style="display:flex;gap:5mm;align-items:center">
     <div class="big" style="font-size:22pt;white-space:nowrap;color:var(--lime)">면접 12H</div>
-    <div class="sm">학생들이 가장 어려워하는 면접에 시간을 집중해, 3가지 유형을 모두 <b>실전처럼 치르고 피드백</b>받습니다.</div>
+    <div><div class="sm">학생들이 가장 어려워하는 면접에 시간을 집중해, 3가지 유형을 모두 <b>실전처럼 치르고 피드백</b>받습니다.</div>
+    <ul class="dot sm" style="margin-top:2mm"><li>AI역량면접 집중 60분</li><li>인성·직무 / 토론 / PT 로테이션 120분 × 3회</li><li>현직 인사 실무자 면접관 · 영상 피드백</li></ul></div>
   </div>
-</div>""", "spread")
+</div>""")
 
 # ---------- 차별화 (신규) ----------
 rows = [
@@ -249,21 +251,21 @@ S["org"] = page("org", 3, "04 사업관리 · 운영 조직", "04-1 투입인력
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;width:100%">
     <div style="display:flex;flex-direction:column;align-items:center"><div style="width:1px;height:5mm;background:var(--navy)"></div>
       <div style="width:100%">{box("교육총괄", "커리큘럼 · 강사 운영 · 대체 강사")}</div>
-      <ul class="dot sm" style="margin-top:3mm;width:100%;padding:0 3mm"><li>전담 컨설턴트 3명 (조별 10명)</li><li>모의면접관 3명 · 현직자 2명</li><li>예비 강사 1명</li></ul></div>
+      <ul class="dot orgl" style="margin-top:3mm;width:100%;padding:0 3mm"><li>전담 컨설턴트 3명 (조별 10명)</li><li>모의면접관 3명 · 현직자 2명</li><li>예비 강사 1명</li><li>세션별 강의 품질 · 시간 관리</li></ul></div>
     <div style="display:flex;flex-direction:column;align-items:center"><div style="width:1px;height:5mm;background:var(--navy)"></div>
       <div style="width:100%">{box("운영 PM", "현장 운영 · 출결 · 일일 보고")}</div>
-      <ul class="dot sm" style="margin-top:3mm;width:100%;padding:0 3mm"><li>강의장 상주 · 시작·중간·종료 출결</li><li>차량 · 숙소 · 식사 · 강의실 배정</li><li>학교 담당자 실시간 공유</li></ul></div>
+      <ul class="dot orgl" style="margin-top:3mm;width:100%;padding:0 3mm"><li>강의장 상주 · 시작·중간·종료 출결</li><li>차량 · 숙소 · 식사 · 강의실 배정</li><li>학교 담당자 실시간 공유</li><li>사전 안내 · 오픈채팅 운영</li></ul></div>
     <div style="display:flex;flex-direction:column;align-items:center"><div style="width:1px;height:5mm;background:var(--navy)"></div>
       <div style="width:100%">{box("안전 담당", "야간 관리 · 응급 대응")}</div>
-      <ul class="dot sm" style="margin-top:3mm;width:100%;padding:0 3mm"><li>22:00 객실 인원 점검 · 보고</li><li>야간 운영진 2명 · 심야 당직 1명</li><li>비상 차량 1대 상시 대기</li></ul></div>
+      <ul class="dot orgl" style="margin-top:3mm;width:100%;padding:0 3mm"><li>22:00 객실 인원 점검 · 보고</li><li>야간 운영진 2명 · 심야 당직 1명</li><li>비상 차량 1대 상시 대기</li><li>여행자보험 · 응급의료기관 관리</li></ul></div>
   </div>
 </div>
-<div class="card fill" style="margin-top:auto;display:grid;grid-template-columns:28mm repeat(3,1fr);gap:5mm;align-items:center;padding:4mm 6mm">
+<div class="card fill" style="margin-top:12mm;display:grid;grid-template-columns:28mm repeat(3,1fr);gap:5mm;align-items:center;padding:4mm 6mm">
   <div class="lbl">보고 체계</div>
   <div class="sm"><b class="navy">상시</b> 출결 · 진행 현황 학교 담당자 실시간 공유</div>
   <div class="sm"><b class="navy">즉시</b> 결석 · 건강 이상 · 일정 변경 발생 시</div>
   <div class="sm"><b class="navy">매일</b> 일일 운영 보고 (변경 내용 · 책임자 · 결과)</div>
-</div>""")
+</div>""", "center")
 
 # ---------- 추진 일정 (신규) ----------
 steps = [
@@ -289,16 +291,16 @@ for i, (d, t, s, dt) in enumerate(steps):
 S["schedule"] = page("schedule", 3, "04 사업관리 · 추진 일정", "04-4 보고 및 검토",
   "계약부터 사후관리 보고까지, 8단계로 관리합니다",
   "날짜는 1안(2027. 1. 13.–15.) 기준이며, 일정 확정 시 함께 조정합니다", f"""
-<div style="position:relative;margin-top:8mm">
+<div style="position:relative;margin-top:6mm">
   <div style="position:absolute;left:6%;right:6%;top:15.5mm;height:2px;background:var(--sky2)"></div>
   <div style="position:absolute;left:56.5%;width:12.5%;top:15mm;height:3px;background:var(--navy)"></div>
   <div class="grid" style="grid-template-columns:repeat(8,1fr);gap:2mm">{tl}</div>
 </div>
-<div class="grid g3" style="gap:5mm;margin-top:16mm">
-  <div class="card fill"><div class="lbl">캠프 전 · 준비 상황 공유</div><ul class="dot sm" style="margin-top:2mm"><li>착수보고: 운영 계획 · 일정 · 강사 확정</li><li>사전 점검 보고: 참가자 · 조 편성 · 연수원 · 차량</li><li>사전 진단 결과로 조 편성 · 난이도 조정</li></ul></div>
-  <div class="card dark"><div class="lbl">캠프 중 · 매일 보고</div><ul class="dot sm" style="margin-top:2mm"><li>출결 · 진행 · 특이사항 일일 운영 보고</li><li>22:00 객실 인원 점검 결과 공유</li><li>변경 사항은 학교 승인 후 진행</li></ul></div>
-  <div class="card fill"><div class="lbl">캠프 후 · 성과 보고</div><ul class="dot sm" style="margin-top:2mm"><li>종료 후 14일 이내 결과보고서 제출</li><li>사전 · 사후 진단 비교, 만족도 분석</li><li>4주 사후관리 결과 추가 보고</li></ul></div>
-</div>""", "center")
+<div class="grid g3 grow" style="gap:5mm;margin-top:10mm">
+  <div class="card fill"><div class="lbl">캠프 전 · 준비 상황 공유</div><ul class="dot orgl" style="margin-top:2mm"><li>착수보고: 운영 계획 · 일정 · 강사 확정</li><li>사전 점검 보고: 참가자 · 조 편성 · 연수원 · 차량</li><li>사전 진단 결과로 조 편성 · 난이도 조정</li></ul></div>
+  <div class="card dark"><div class="lbl">캠프 중 · 매일 보고</div><ul class="dot orgl" style="margin-top:2mm"><li>출결 · 진행 · 특이사항 일일 운영 보고</li><li>22:00 객실 인원 점검 결과 공유</li><li>변경 사항은 학교 승인 후 진행</li></ul></div>
+  <div class="card fill"><div class="lbl">캠프 후 · 성과 보고</div><ul class="dot orgl" style="margin-top:2mm"><li>종료 후 14일 이내 결과보고서 제출</li><li>사전 · 사후 진단 비교, 만족도 분석</li><li>4주 사후관리 결과 추가 보고</li></ul></div>
+</div>""")
 
 # ---------- 수행 실적 (신규, 입력 필요) ----------
 S["track"] = page("track", 0, "01 제안개요 · 수행 역량", "01-6 수행 역량",

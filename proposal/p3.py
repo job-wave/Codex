@@ -59,11 +59,11 @@ R.append(route("dw_route", "03-2 대웅경영개발원", "대웅경영개발원"
 
 
 def facility(key, code, name, title, lead, pics, metrics):
-    pc = "".join(f'<div style="display:flex;flex-direction:column;gap:2.5mm">{photo(p, "58mm")}<div><b class="navy" style="font-size:12pt">{t}</b><div class="sm" style="margin-top:1mm">{d}</div></div></div>' for p, t, d in pics)
+    pc = "".join(f'<div style="display:flex;flex-direction:column;gap:2.5mm">{photo(p, "74mm")}<div><b class="navy" style="font-size:12pt">{t}</b><div class="sm" style="margin-top:1mm">{d}</div></div></div>' for p, t, d in pics)
     mc = "".join(f'<div style="text-align:center;padding:3mm 0;{"border-left:1px solid var(--line)" if i else ""}"><div class="b navy" style="font-size:17pt">{a}</div><div class="note">{b}</div></div>' for i, (a, b) in enumerate(metrics))
     return page(key, 2, f"03 운영장소 · {name} · 시설", code, title, lead, f"""
 <div class="grid g3" style="gap:6mm">{pc}</div>
-<div class="card fill" style="display:grid;grid-template-columns:repeat(4,1fr);padding:3mm 4mm;margin-top:auto">{mc}</div>""")
+<div class="card fill" style="display:grid;grid-template-columns:repeat(4,1fr);padding:4mm;margin-top:auto">{mc}</div>""")
 
 
 R.append(facility("dw_fac", "03-2 대웅경영개발원", "대웅경영개발원",
@@ -142,6 +142,11 @@ R.append(page("team2", 3, "04 사업관리 · 강사진 후보(안)", "04-1 투�
 <div class="grid g2" style="gap:5mm">
   {mini("현직자 A · 카카오", "현직 인사 담당자 (허*솔)", ["채용 실무자가 직접 말하는 서류 · 면접 합격 기준"], True)}
   {mini("현직자 B · HL만도", "현직 인사 담당자 (정*호)", ["대기업 공채 면접 현장과 신입에게 바라는 역량"], True)}
+</div>
+<div class="grid g3" style="gap:5mm;margin-top:auto">
+  <div class="card fill"><div class="lbl">평가 기준</div><div class="sm" style="margin-top:1mm">표준 평가표 5항목으로 30명 모두 같은 기준 적용</div></div>
+  <div class="card fill"><div class="lbl">면접실 고정</div><div class="sm" style="margin-top:1mm">면접관 1명이 한 유형을 맡아 3회차 연속 평가</div></div>
+  <div class="card fill"><div class="lbl">회차 내 피드백</div><div class="sm" style="margin-top:1mm">관찰 근거 · 강점 · 보완점을 그 자리에서 전달</div></div>
 </div>"""))
 
 # ---------- 사전 안내 · OT ----------
@@ -171,13 +176,18 @@ R.append(page("attend", 3, "04 사업관리 · 학생 관리", "04-2 학생 관�
   "프로그램 시작 · 중간 · 종료와 야간에 확인하고, 특이사항은 즉시 학교 담당자에게 알립니다", f"""
 {steps([("1단계", "현장 책임자 배치", "운영 PM 강의장 상주"), ("2단계", "프로그램별 출석 확인", "시작 · 중간 · 종료 시 확인"),
         ("3단계", "실시간 출결 공유", "학교 담당자 전용 채널 보고"), ("4단계", "특이사항 즉시 보고", "결석 · 지각 · 건강 이상")], dark_last=True)}
-<div style="margin-top:6mm" class="grow">
+<div class="grow" style="margin-top:6mm">
 {tbl(["시점", "확인 방법", "담당"], [
     ["캠프 전", "참가 확정 · 비상 연락처 확인, 미응답자 개별 연락", "운영 PM"],
     ["프로그램 시작 · 중간 · 종료", "강의장 명부 대조, 미참석자 즉시 연락", "운영 PM · 조별 컨설턴트"],
     ["야간 (22:00)", "객실별 인원 점검 후 학교 담당자 보고", "안전 담당"],
     ["캠프 종료", "탑승 명단 대조, 잠실역 도착 후 전원 해산 확인", "운영 PM"],
-], ["52mm", None, "52mm"])}
+], ["52mm", None, "52mm"], cls="fullh")}
+</div>
+<div class="grid g3" style="gap:5mm;margin-top:5mm">
+  <div class="card dark"><div class="lbl">수료 기준</div><div class="sm" style="margin-top:1mm">전 과정 출석 이수 · 수료율 목표 95% 이상</div></div>
+  <div class="card fill"><div class="lbl">미참석 시</div><div class="sm" style="margin-top:1mm">즉시 개별 연락 → 사유 확인 → 학교 담당자 공유</div></div>
+  <div class="card fill"><div class="lbl">기록</div><div class="sm" style="margin-top:1mm">출결 명부를 일일 운영 보고와 결과보고서에 반영</div></div>
 </div>"""))
 
 # ---------- 대체 운영 ----------
@@ -211,7 +221,7 @@ R.append(page("privacy", 3, "04 사업관리 · 참여자 자료 관리", "04-2 
 lv = [("1단계 · 경미", "#E9F2DA", "#4B6B1F", "경미한 부상 · 컨디션 저하", "현장 응급 처치 · 휴식 조치", "일일 운영 보고에 포함"),
       ("2단계 · 주의", "#FFF1DC", "#9A5B00", "고열 · 부상으로 진료 필요", "인근 병원 동행 진료 · 보호자 연락", "학교 담당자 즉시 보고"),
       ("3단계 · 긴급", "#FBE3E3", "#A12B2B", "응급 환자 · 화재 · 재난", "119 신고 · 대피 · 학교 즉시 보고", "학교 · 연수원 · 관계기관 동시 보고")]
-lc = "".join(f'<div style="border-radius:2.5mm;overflow:hidden;border:1px solid {bg}"><div style="background:{bg};color:{fg};padding:3mm 5mm;font-weight:800">{n}</div><div style="padding:3.5mm 5mm;font-size:9.5pt;line-height:1.7"><div><b>상황</b> {a}</div><div><b>대응</b> {b}</div><div><b>보고</b> {c}</div></div></div>' for n, bg, fg, a, b, c in lv)
+lc = "".join(f'<div style="border-radius:2.5mm;overflow:hidden;border:1px solid {bg};display:flex;flex-direction:column"><div style="background:{bg};color:{fg};padding:3.5mm 5mm;font-weight:800;font-size:12pt">{n}</div><div style="padding:4mm 5mm;font-size:10pt;flex:1;display:flex;flex-direction:column;justify-content:space-around"><div><div class="lbl" style="color:{fg}">상황</div>{a}</div><div><div class="lbl" style="color:{fg}">대응</div>{b}</div><div><div class="lbl" style="color:{fg}">보고</div>{c}</div></div></div>' for n, bg, fg, a, b, c in lv)
 R.append(page("safety", 3, "04 사업관리 · 안전 관리", "04-3 안전 관리",
   "밤에도 운영진이 상주하고, 단계별 대응 기준을 미리 정합니다",
   "상황의 심각도에 따라 조치와 보고 범위를 나눕니다", f"""
@@ -221,8 +231,8 @@ R.append(page("safety", 3, "04 사업관리 · 안전 관리", "04-3 안전 관�
   <div class="card fill"><div class="note">00:00 – 07:30</div><div class="b navy" style="font-size:13pt">당직 1명 (교대)</div><div class="sm">심야 비상 상황 대응</div></div>
   <div class="card dark"><div style="font-size:8.5pt;opacity:.8">상시</div><div class="b" style="font-size:13pt">비상 차량 1대 대기</div><div style="font-size:9pt;opacity:.85">응급 시 인근 병원 후송</div></div>
 </div>
-<div class="lbl" style="margin:12mm 0 2mm">상황 단계별 대응</div>
-<div class="grid g3" style="gap:5mm">{lc}</div>""", "center"))
+<div class="lbl" style="margin:6mm 0 2mm">상황 단계별 대응</div>
+<div class="grid g3 grow" style="gap:5mm">{lc}</div>"""))
 
 # ---------- 야간 숙소 · 응급 ----------
 cols3 = [("야간 숙소 관리", ["남 · 여 층 분리 배정, 이성 객실 출입 금지", "22:00 인원 점검 · 학교 담당자 보고", "23:00 이후 연수원 외부 출입 통제", "음주 · 흡연 금지 (연수원 규정 준수)", "운영진 객실을 학생 층에 인접 배치"], "당직 운영진 연락처를 객실마다 부착"),
@@ -292,16 +302,17 @@ R.append(page("survey", 3, "04 사업관리 · 보고 및 검토", "04-4 보고 
 R.append(S["schedule"])
 
 # ---------- 보고 계획 ----------
-rp = [("I. 사업 개요", "일반 개요 · 운영 일정 · 참가자 현황"), ("II. 운영 결과", "프로그램별 운영 내용 · 사진 기록 · 산출물"),
-      ("III. 성과 분석", "만족도 결과 · 사전 · 사후 진단 비교 · KPI 달성 여부"), ("IV. 개선 제언", "개선 사항 · 차년도 운영 제안 · 별첨(출석부 등)")]
-rc = "".join(f'<div class="card {"dark" if i == 2 else "fill"}"><div style="font-size:12.5pt;font-weight:800;{"" if i == 2 else "color:var(--navy)"}">{t}</div><div style="font-size:9pt;margin-top:2mm;{"opacity:.85" if i == 2 else ""}">{d}</div></div>' for i, (t, d) in enumerate(rp))
+rp = [("I. 사업 개요", ["일반 개요", "운영 일정", "참가자 현황"]), ("II. 운영 결과", ["프로그램별 운영 내용", "사진 기록", "개인별 산출물 5종"]),
+      ("III. 성과 분석", ["만족도 결과", "사전 · 사후 진단 비교", "KPI 5개 달성 여부"]), ("IV. 개선 제언", ["개선 사항", "차년도 운영 제안", "별첨 (출석부 등)"])]
+rc = "".join(f'<div class="card {"dark" if i == 2 else "fill"}" style="display:flex;flex-direction:column"><div style="font-size:13pt;font-weight:800;{"" if i == 2 else "color:var(--navy)"}">{t}</div><ul class="dot" style="margin-top:3mm;font-size:10pt">{"".join(f"<li style=\'margin:1.8mm 0\'>{x}</li>" for x in d)}</ul></div>' for i, (t, d) in enumerate(rp))
 R.append(page("report", 3, "04 사업관리 · 보고 및 검토", "04-4 보고 및 검토",
   "착수부터 사후관리까지 네 번 보고합니다",
   "종료 후 14일 이내 결과보고서를 내고, 4주 사후관리 결과를 추가로 보고합니다", f"""
 {steps([("계약 후 7일 이내", "착수보고", "운영 계획 · 일정 · 강사 확정"), ("캠프 7일 전", "사전 점검 보고", "참가자 · 조 편성 · 연수원 · 차량"),
         ("캠프 기간 매일", "일일 운영 보고", "출결 · 진행 · 특이사항"), ("종료 후 14일 이내", "결과보고", "본 보고서 · 개선 제언 · 사후관리 추가 보고")], dark_last=True)}
-<div class="lbl" style="margin:14mm 0 2mm">결과보고서 구성</div>
-<div class="grid g4" style="gap:4mm;height:44mm">{rc}</div>""", "center"))
+<div class="lbl" style="margin:7mm 0 2mm">결과보고서 구성</div>
+<div class="grid g4 grow" style="gap:4mm">{rc}</div>
+<div class="card fill" style="margin-top:4mm;padding:3.5mm 5mm;display:flex;gap:4mm;align-items:center"><span class="lbl">추가 보고</span><span class="sm">4주 사후관리 완료 후 참여 현황과 사후 설문 결과를 별도로 보고합니다</span></div>"""))
 
 # ---------- 감사합니다 ----------
 R.append(raw("thanks", f"""

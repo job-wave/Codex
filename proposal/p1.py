@@ -93,19 +93,20 @@ R.append(page("hours", 0, "01 제안개요 · 교육 구성", "01-2 사업 개�
 
 # ---------- 추진방향 ----------
 cols = [
-    ("D-7 ~ D-3", "사전준비", "참여자 수준 파악", ["희망직무 · 지원 분야 조사", "자기소개서 1문항 사전 제출 (D-7)", "면접 자신감 사전 진단 (D-3)", "10명씩 3개조 편성"], "사전 진단표 · 자소서 초안"),
-    ("DAY 1", "서류 · 표현", "면접으로 이어지는 서류", ["AI 활용 자소서 작성법", "조별 자소서 개별 점검", "1분 자기소개 · 스피치"], "자소서 수정본 · 자기소개 원고"),
-    ("DAY 2", "면접 실전", "3유형 실전 경험", ["면접 유형별 공략 특강", "3개조 로테이션 모의면접", "회차 내 영상 피드백"], "피드백 시트 · 영상 피드백"),
-    ("DAY 3", "현직자", "현장 인사이트 확보", ["현직자 2명 토크콘서트", "만족도 조사 · 사후 진단", "12:00 귀가 출발"], "직무 인사이트 노트"),
+    ("D-7 ~ D-3", "사전준비", "참여자 수준 파악", ["희망직무 · 지원 분야 조사", "자기소개서 1문항 사전 제출 (D-7)", "면접 자신감 사전 진단 (D-3)", "10명씩 3개조 편성"], "사전 진단표 · 자소서 초안", "온라인", "진단 결과로 조 편성과 질문 난이도를 정합니다"),
+    ("DAY 1", "서류 · 표현", "면접으로 이어지는 서류", ["AI 활용 자소서 작성법", "조별 자소서 개별 점검 (1인 8분)", "1분 자기소개 워크숍", "이미지메이킹 &amp; 스피치"], "자소서 수정본 · 자기소개 원고", "서류 3H · 면접 4H", "자기소개 원고가 모의면접 첫 답변이 됩니다"),
+    ("DAY 2", "면접 실전", "3유형 실전 경험", ["면접 유형별 공략 특강", "AI역량면접 집중 60분", "3개조 로테이션 모의면접", "회차 내 영상 피드백"], "피드백 시트 · 영상 피드백", "면접 8H", "보완 과제가 사후 첨삭의 기준이 됩니다"),
+    ("DAY 3", "현직자", "현장 인사이트 확보", ["현직자 2명 토크콘서트", "사전 질문 · 실시간 Q&amp;A", "만족도 조사 · 사후 진단", "12:00 귀가 출발"], "직무 인사이트 노트", "현직자 · 마무리 2H", "다음 지원 행동 1개를 정하고 마무리합니다"),
 ]
 cc = ""
-for i, (d, n, g, xs, out) in enumerate(cols):
+for i, (d, n, g, xs, out, hr, nx) in enumerate(cols):
     dk = i == 2
     head = "background:var(--navy);color:#fff" if dk else "background:var(--sky);color:var(--navy)"
     cc += f"""<div style="display:flex;flex-direction:column;border:1px solid {'var(--navy)' if dk else 'var(--line)'};border-radius:2.5mm;overflow:hidden">
-  <div style="{head};padding:4mm 5mm"><div style="font-size:8.5pt;font-weight:700;{'color:var(--lime)' if dk else 'color:var(--navy2)'}">{d}</div><div style="font-size:14pt;font-weight:800">{n}</div></div>
-  <div style="padding:4mm 5mm;flex:1"><div class="lbl">목표</div><div class="b" style="margin-bottom:2mm">{g}</div>
-    <ul class="dot sm">{''.join(f'<li>{x}</li>' for x in xs)}</ul></div>
+  <div style="{head};padding:4mm 5mm"><div style="font-size:8.5pt;font-weight:700;{'color:var(--lime)' if dk else 'color:var(--navy2)'}">{d}</div><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:14pt;font-weight:800">{n}</span><span style="font-size:8.5pt;font-weight:700;{'color:var(--lime)' if dk else 'color:var(--navy2)'}">{hr}</span></div></div>
+  <div style="padding:4mm 5mm;flex:1;display:flex;flex-direction:column"><div class="lbl">목표</div><div class="b" style="margin-bottom:2mm">{g}</div>
+    <ul class="dot" style="font-size:10pt">{''.join(f'<li style="margin:1.6mm 0">{x}</li>' for x in xs)}</ul>
+    <div style="margin-top:auto;padding:3mm;border-left:3px solid var(--lime);background:#FAFCF1;font-size:9pt"><b class="navy">다음 단계로</b><br>{nx}</div></div>
   <div style="background:var(--bg);padding:3mm 5mm"><div class="lbl">산출물</div><div class="sm b navy">{out}</div></div>
 </div>"""
     if i < 3:
