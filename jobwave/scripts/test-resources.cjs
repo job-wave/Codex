@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),ts=require('typescript');
 function load(f){f=path.resolve(f);if(f.endsWith('.json'))return JSON.parse(fs.readFileSync(f,'utf8'));const m={exports:{}};vm.runInNewContext(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText,{exports:m.exports,module:m,require:s=>load(path.resolve(path.dirname(f),s.endsWith('.json')?s:s+'.ts')),Response,URL});return m.exports}
-const {sections,summarize,detailHtml,hubHtml,careerLabel}=load('app/resources/content.ts'),data=load('public/practical-resources.json');
+const {sections,summarize,detailHtml,hubHtml,careerLabel}=load('app/resources/content.ts'),data=load('member-content/practical-resources.json');
 assert.equal(sections.length,6);assert.equal(sections.filter(s=>s.audience==='student').length,3);for(const s of sections){const html=detailHtml(s.slug);assert(html.includes('<h1>'+s.title+'</h1>'));assert(html.includes('https://jobwave.kr/resources/'+s.slug));}assert(hubHtml().includes('data-resource-panel="professional"'));assert.equal(detailHtml('bad'),null);
 // Deduplicate and exclude closed/talent pool jobs; count each tool once per job, never mistake JavaScript for Java.
 const jobs=[{id:'1',url:'https://example.com/a',company:'A',category:'개발',title:'<script>oops</script>',end:'2026-10-26',requirements:['Python Python SQL JavaScript'],preferred:['Python'],duties:['협업'],career:'경력'},{id:'2',url:'https://example.com/b',company:'A',category:'개발',end:'2026-10-25',requirements:['Python']},{id:'3',url:'https://example.com/a#apply',company:'A',category:'개발',requirements:['Java']},{id:'4',url:'https://example.com/d',company:'B',category:'기획',requirements:['Excel'],talentPool:true},{id:'5',url:'https://example.com/e',company:'B',category:'기획',requirements:[]}];
@@ -23,3 +23,60 @@ const exhausted=editorialHome(new Date('2028-01-01T00:00:00Z'));
 assert(exhausted.includes('다음 시험,'));assert(exhausted.includes('등록된 모집 기간이 끝났어요'));
 assert(homeAfter.includes('2026-10-26'));assert(homeAfter.includes('/resources/tips#tip-report'));
 console.log('PASS: homepage uses upcoming deadlines, excludes closed registrations, handles exhausted snapshots, and preserves source dates.');
+
+const {examRegistration}=load('app/resources/exam-registration.ts');
+const registration=examRegistration(new Date('2026-11-17T03:00:00Z'));
+assert.match(registration,/다음 접수<\/strong> · 11\/29 · 추가 접수[\s\S]*?2026-11-18T10:00\+09:00[\s\S]*?2026-11-26T13:00\+09:00/);
+assert.match(registration,/<h3>한국사<\/h3>[\s\S]*?다음 접수 시작<\/dt><dd>미확정<\/dd>[\s\S]*?historyexam\.go\.kr/);
+assert.equal((examRegistration(new Date('2028-01-01T00:00:00Z')).match(/<time /g)||[]).length,0);
+const publicCalendar=detailHtml('exams');
+assert.match(publicCalendar,/id="exportExams" data-member="false"/);
+assert.match(detailHtml('exams',undefined,'all',true),/id="exportExams" data-member="true"/);
+const payload=JSON.parse(publicCalendar.match(/id="examEvents">([^<]+)<\/script>/)[1]);
+assert.equal(payload.length,data.exams.length);
+assert(!publicCalendar.includes('id="template-'));
+console.log('PASS: upcoming registration pairs use the same session and phase, expired snapshots show unknown dates, and calendar payload stays scoped.');
+
+// Exercise the real login-page script with simulated provider responses and a same-tab OAuth return.
+const loginClient=fs.readFileSync('public/member-login.js','utf8');
+const origin='https://jobwave.kr',resume='/resources/exams?month=2026-11&exam=%ED%86%A0%EC%9D%B5&event=%EC%B6%94%EA%B0%80+%EC%A0%91%EC%88%98+%EC%8B%9C%EC%9E%91&day=2026-11-18#exam-calendar-tools';
+const loginPath='/login?next='+encodeURIComponent(resume);
+const flush=()=>new Promise(resolve=>setImmediate(resolve));
+function loginFixture(path,storage,signedIn=false){
+ const nodes=new Map(),buttons=[],calls=[],dest={};
+ const element=()=>({hidden:true,focus(){},dataset:{},append(b){buttons.push(b)}});
+ const location={origin,href:origin+path,assign(v){dest.provider=v},replace(v){dest.resume=v}};
+ vm.runInNewContext(loginClient,{
+  URL,location,
+  sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
+  document:{querySelector:k=>{if(k.startsWith('a['))return null;if(!nodes.has(k))nodes.set(k,element());return nodes.get(k)},createElement:element},
+  fetch:async(path,options)=>{
+   const body=options.body?JSON.parse(options.body):null;calls.push([path,body]);
+   if(path==='/api/session')return Response.json({user:signedIn?{id:'fixture'}:null});
+   if(path==='/api/auth/social')return Response.json(body?{url:'https://qdvqiqwxadgnramercze.supabase.co/auth/v1/authorize?provider='+body.provider}:{providers:['kakao','google']});
+   return Response.json({ok:true});
+  }
+ });
+ return {nodes,buttons,calls,dest};
+}
+(async()=>{
+ const email=loginFixture(loginPath,new Map());
+ await flush();
+ email.nodes.set('#loginEmail',{value:'fixture@example.test'});
+ await email.nodes.get('#loginForm').onsubmit({preventDefault(){}});
+ email.nodes.set('#loginToken',{value:'12345678'});
+ await email.nodes.get('#loginForm').onsubmit({preventDefault(){}});
+ assert.equal(email.dest.resume,resume);
+ assert(email.calls.some(([,body])=>body?.action==='verify'));
+ for(const provider of ['kakao','google']){
+  const storage=new Map();
+  const start=loginFixture(loginPath,storage);
+  await flush();
+  await start.buttons.find(button=>button.dataset.provider===provider).onclick();
+  assert.equal(new URL(start.dest.provider).searchParams.get('provider'),provider);
+  const callback=loginFixture('/login?auth=complete',storage,true);
+  await flush();
+  assert.equal(callback.dest.resume,resume);
+ }
+ console.log('PASS: simulated email, Kakao, and Google sign-ins restore exam, event, month, day, and calendar position.');
+})().catch(error=>{console.error(error);process.exitCode=1});

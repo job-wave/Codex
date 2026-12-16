@@ -1,0 +1,164 @@
+.ai-play{--play-lime:#d5f861;--play-black:#20211f;max-width:1440px;width:100%;margin:0 auto;padding:22px 32px 70px;color:#20211f;font-family:inherit}
+.ai-play *{box-sizing:border-box}
+.play-hero{position:relative;min-height:300px;display:flex;align-items:center;padding:32px clamp(24px,5vw,76px);border-radius:18px;overflow:hidden;background:#222 url('/visuals/ai-play-hero.jpg') center/cover no-repeat;color:#fff;isolation:isolate}
+.play-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#191919a8,transparent 70%)}
+.play-hero-tag{color:var(--play-lime);font-size:14px;font-weight:850;letter-spacing:.02em}
+.play-hero h1{font-size:clamp(52px,7.5vw,104px);line-height:.94;letter-spacing:-.067em;font-weight:950;margin:12px 0 18px;color:white}
+.play-hero h1 span{font-size:.38em;color:var(--play-lime);vertical-align:top;margin-left:8px}
+.play-hero p{font-size:clamp(17px,2vw,25px);font-weight:650;margin:0;color:#f3f3f3;line-height:1.5}
+.play-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:40px 0 18px}
+.play-intro h2,.play-experience>h2{font-size:clamp(25px,3vw,38px);font-weight:850;line-height:1.25;margin:0 0 7px;letter-spacing:-.045em}
+.play-intro p,.play-experience>p{margin:0;color:#5b5b5b;font-size:16px;line-height:1.6}
+.play-free{padding:8px 12px;border-radius:30px;background:#f0f7d6;color:#3e5100;font-size:13px;font-weight:750;white-space:nowrap}
+.play-card-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.play-card{position:relative;grid-column:span 2;min-height:240px;border-radius:17px;overflow:hidden;display:flex;align-items:center;isolation:isolate;background:#252525;color:#fff;padding:24px}
+.play-card:nth-child(-n+2){grid-column:span 3;min-height:285px;padding:30px}
+.play-card-copy{width:59%;max-width:280px;position:relative;z-index:2}
+.play-card:nth-child(-n+2) .play-card-copy{max-width:310px}
+.play-card-badge{display:inline-block;background:#ffffff1b;border:1px solid #ffffff28;color:#e1f6a2;font-size:12px;font-weight:650;padding:5px 9px;border-radius:5px;line-height:1.35}
+.play-card h3{font-size:clamp(21px,2.5vw,33px);line-height:1.25;color:#fff;letter-spacing:-.045em;font-weight:850;margin:12px 0}
+.play-card:nth-child(-n+2) h3{font-size:clamp(29px,3.35vw,46px)}
+.play-card p{font-size:14px;line-height:1.6;margin:0 0 20px;color:#ddd}
+.play-card-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;background:var(--play-lime);color:#191919;font-weight:800;font-size:14px;padding:9px 19px;border-radius:24px}
+.play-card-btn:hover{background:#e5ff9b}
+.play-card .play-art{position:absolute;right:0;bottom:0;width:53%;height:100%;display:grid;place-items:center;z-index:0;transition:transform .25s ease;pointer-events:none}
+.play-card:hover .play-art{transform:scale(1.045)}
+.play-profile{background:radial-gradient(at 87% 65%,#4b4c47,#252525 58%)}
+.play-tarot{background:radial-gradient(at 88% 60%,#535b2e,#20221e 65%)}
+.play-future{background:radial-gradient(at 90% 45%,#586083,#25252b 70%)}
+.play-type{background:radial-gradient(at 90% 63%,#574c78,#27262a 70%)}
+.play-coach{background:radial-gradient(at 90% 55%,#63588f,#25252a 70%)}
+.play-profile .play-art{background:url('/visuals/ai-play-profile.jpg') center 57%/cover no-repeat;mask-image:linear-gradient(90deg,transparent 0%,#000 18%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%)}
+.play-profile .play-art-profile{display:none}
+.play-profile .play-art:after{content:"연출 이미지 · 현재는 사진 편집만";position:absolute;bottom:10px;right:10px;color:#fff;background:#20211fce;padding:4px 7px;border-radius:4px;font-size:10px;text-align:right}
+.play-tarot .play-art{background:url('/visuals/ai-play-tarot.jpg') center/cover no-repeat;mask-image:linear-gradient(90deg,transparent 0%,#000 18%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%)}
+.play-tarot .play-art-tarot{display:none}
+.play-card:nth-child(-n+2) .play-card-copy{width:49%}
+.play-card:nth-child(-n+2) .play-card-copy h3{max-width:100%;overflow-wrap:normal;word-break:keep-all}
+.play-profile .play-card-copy h3{max-width:255px}
+.play-profile .play-art:after{font-size:11px;bottom:12px;right:12px}
+.play-art-profile{position:relative;width:100%;height:200px}
+.play-photo{position:absolute;width:48%;aspect-ratio:3/4;border:5px solid #eee;border-radius:12px;background:#c9cace;box-shadow:0 14px 24px #0006;display:grid;place-items:center}
+.play-photo.before{left:8%;top:24%;transform:rotate(-12deg);filter:saturate(.35)}
+.play-photo.after{right:11%;top:8%;transform:rotate(9deg);border-color:var(--play-lime);background:#d8dfec}
+.play-photo i{width:64%;height:60%;position:relative;overflow:hidden}
+.play-photo i:before{content:"";position:absolute;top:0;left:30%;width:40%;aspect-ratio:1;border-radius:50%;background:#565a64}
+.play-photo i:after{content:"";position:absolute;bottom:0;left:4%;width:92%;height:54%;border-radius:50% 50% 4px 4px;background:#565a64}
+.play-photo.after i:after{background:#25272d}
+.play-photo b{position:absolute;bottom:3px;left:0;right:0;text-align:center;color:#272727;font-size:9px}
+.play-art-tarot{display:flex;align-items:center;justify-content:center;gap:0;perspective:500px;transform:translateX(-3%)}
+.play-art-tarot i{display:grid;place-items:center;width:78px;height:122px;background:linear-gradient(140deg,#2c2d2b,#141414);border:2px solid #d3bc70;box-shadow:0 8px 24px #0006;border-radius:9px;color:#e5d896;font-style:normal;font-size:42px;transform:rotate(-19deg);margin-right:-20px}
+.play-art-tarot i:nth-child(2){transform:translateY(-14px) rotate(0);height:145px;width:91px;z-index:2;color:var(--play-lime)}
+.play-art-tarot i:nth-child(3){transform:rotate(18deg);margin-right:0}
+.play-art-future{width:80%;aspect-ratio:3/4;transform:rotate(12deg);background:linear-gradient(150deg,#999bd1,#30354b);border:1px solid #c8c9ef;border-radius:16px;box-shadow:0 12px 24px #0006;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px;color:white}
+.play-art-future div{font-size:53px;color:var(--play-lime)}
+.play-art-future span{font-size:15px;font-weight:900;line-height:1.15;text-align:center}
+.play-art-type{display:grid;grid-template-columns:repeat(2,53px);gap:9px;transform:rotate(-12deg)}
+.play-art-type i{display:grid;place-items:center;font-style:normal;font-size:31px;color:#242424;width:53px;height:53px;border-radius:12px;background:var(--play-lime);box-shadow:0 9px 0 #ffffff30,0 16px 20px #0007}
+.play-art-type i:nth-child(2){background:#b7a4ff}.play-art-type i:nth-child(3){background:#c6d7ef}.play-art-type i:nth-child(4){background:#ededed}
+.play-art-coach{position:relative;border:3px solid var(--play-lime);border-radius:22px;width:75%;aspect-ratio:1;display:grid;place-items:center;transform:rotate(-9deg);color:#fff;background:#25252b55}
+.play-art-coach i{width:55%;height:55%;background:#111;border:8px solid #4b4f59;border-radius:50%;box-shadow:inset 0 0 0 8px #242a47}
+.play-art-coach b{position:absolute;top:8px;right:8px;color:#ff7373;font-size:12px}.play-art-coach span{position:absolute;bottom:9px;left:10px;font-size:12px;color:var(--play-lime);font-weight:800}
+.play-disclaimer{font-size:13px;color:#666;line-height:1.65;margin:12px 0 40px}
+.play-experience{max-width:1050px;margin:auto}
+.play-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:20px 0}
+.play-tabs>a{display:flex;gap:6px;align-items:center;justify-content:center;text-align:center;border:1px solid #ddd;border-radius:10px;padding:12px 8px;font-size:14px;color:#242424;background:#fafafa;font-weight:700;min-height:50px}
+.play-tabs svg{width:20px;height:20px;flex:none}
+.play-tabs>a[aria-current=true]{background:#222;color:#d5f861;border-color:#222}
+.play-panel{background:#f8f9f7;border:1px solid #dedede;border-radius:18px;padding:clamp(21px,4vw,38px);margin:0 0 22px;scroll-margin-top:132px}
+.play-panel[hidden]{display:none!important}
+.play-panel-head{margin:0 0 24px;border-bottom:1px solid #dedede;padding-bottom:19px}
+.play-panel-head>span{color:#586b1c;font-weight:750;font-size:13px}
+.play-panel-head h3{font-size:clamp(23px,3vw,32px);margin:8px 0;line-height:1.4;letter-spacing:-.04em}
+.play-panel-head p{margin:0;color:#555;line-height:1.7}
+.play-tool-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.play-controls{display:flex;flex-direction:column;gap:13px;min-width:0}
+.play-field{display:flex;flex-direction:column;gap:7px;font-weight:700;font-size:14px;color:#303030;line-height:1.5}
+.play-field input:not([type=range]),.play-field select{width:100%;min-width:0;background:#fff;border:1px solid #d2d2d2;border-radius:8px;padding:10px;color:#242424;font:inherit;min-height:42px}
+.play-field input[type=range]{accent-color:#7e9c23;width:100%}
+.play-btn{min-height:44px;padding:10px 18px;background:#20211f;color:white;border:0;border-radius:9px;font-size:15px;font-weight:750;cursor:pointer;align-self:start}
+.play-btn:not(:disabled):hover{background:#41433f}.play-btn.secondary{background:#fff;color:#20211f;border:1px solid #c7c7c7}.play-btn:disabled{opacity:.45;cursor:not-allowed}
+.play-note{font-size:13px;color:#5e5e5e;line-height:1.65;margin:5px 0}
+.play-preview{background:#e8e8e6;border:1px solid #d9d9d9;border-radius:14px;padding:18px;display:grid;place-items:center;min-height:250px}
+.play-preview canvas{max-width:100%;max-height:540px;width:auto;height:auto;box-shadow:0 5px 15px #0002;display:block;background:white}
+.play-tarot-choices{display:flex;justify-content:center;gap:14px;margin:24px 0}
+.play-tarot-card{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:3/4;max-width:145px;width:30%;gap:14px;color:#e6d68e;background:radial-gradient(circle,#3b3c2f,#1b1c1a 70%);border:2px solid #ceb95d;border-radius:12px;font-weight:700;cursor:pointer;transition:transform .2s}
+.play-tarot-card span{font-size:clamp(32px,5vw,50px)}.play-tarot-card small{font-size:12px}.play-tarot-card:hover{transform:translateY(-5px)}.play-tarot-card[aria-pressed=true]{border-color:#708329;outline:3px solid #d5f861;transform:translateY(-5px)}
+.play-result{margin:18px 0;background:white;border:1px solid #d9d9d9;border-left:5px solid #b8de40;border-radius:8px;padding:18px;min-height:58px;color:#333;font-size:15px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
+.play-form{display:grid;gap:13px}
+.play-form fieldset{border:1px solid #dedede;border-radius:9px;padding:13px 15px;margin:0;background:#fff;min-width:0}
+.play-form legend{font-weight:700;color:#252525;font-size:15px;padding:4px}
+.play-options{display:flex;gap:7px;margin:10px 0}
+.play-options label{display:flex;align-items:center;gap:4px;padding:7px 12px;border:1px solid #ddd;border-radius:7px;font-size:14px;cursor:pointer}
+.play-form fieldset small{color:#656565;font-size:12px}
+.play-options input,.play-checks input{accent-color:#809e1e}
+.play-checks{display:grid;gap:10px}
+.play-checks label{display:flex;align-items:flex-start;gap:10px;border:1px solid #ddd;border-radius:8px;padding:13px;background:#fff;line-height:1.6;font-size:15px}
+.play-checks input{flex:none;margin-top:5px}
+.play-hero,.play-card,.play-panel{word-break:keep-all;overflow-wrap:anywhere}
+.ai-play :is(a,button,input,select):focus-visible{outline:3px solid #8aa424;outline-offset:3px}
+@media(max-width:900px){.play-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.play-card,.play-card:nth-child(-n+2){grid-column:span 1;min-height:250px;padding:23px}.play-card:last-child{grid-column:span 2}.play-card:last-child .play-art{max-width:220px}.play-card h3,.play-card:nth-child(-n+2) h3{font-size:clamp(23px,3.5vw,35px)}}
+@media(max-width:650px){.ai-play{padding:14px 18px 50px}.play-hero{min-height:260px;padding:26px 22px;background-position:70% center}.play-hero:before{background:linear-gradient(90deg,#171717dd,transparent 125%)}.play-hero h1{font-size:clamp(41px,10vw,62px)}.play-intro{align-items:flex-start;margin-top:28px}.play-intro h2{font-size:25px}.play-intro p{font-size:14px}.play-free{font-size:11px;padding:7px 9px}.play-card-grid{grid-template-columns:1fr;gap:12px}.play-card,.play-card:nth-child(-n+2),.play-card:last-child{grid-column:auto;min-height:210px;padding:22px}.play-card-copy{width:59%}.play-card h3,.play-card:nth-child(-n+2) h3{font-size:25px}.play-card p{font-size:14px}.play-card .play-art{width:43%}.play-art-profile{height:150px}.play-art-tarot{transform:scale(.73)}.play-art-type{transform:rotate(-12deg) scale(.82)}.play-tool-grid{grid-template-columns:1fr}.play-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.play-tabs a:last-child{grid-column:1/-1}.play-panel{scroll-margin-top:143px;padding:18px}.play-options{gap:5px}.play-options label{padding:7px 6px}.play-preview canvas{max-height:440px}}
+@media(prefers-reduced-motion:reduce){.ai-play *{transition:none!important;animation:none!important}}
+
+/* Longer guided experiences */
+.play-journey{min-width:0}
+.journey-progress{padding:18px 20px;border:1px solid #dedede;border-radius:13px;background:#fff;margin-bottom:24px;scroll-margin-top:150px}
+.journey-progress>div{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.journey-progress b{font-size:17px;color:#242424;line-height:1.4}
+.journey-progress span{font-size:13px;font-weight:800;letter-spacing:.01em;color:#515151;white-space:nowrap}
+.journey-progress progress{display:block;width:100%;height:10px;accent-color:#9dbb32;border:0;border-radius:10px;overflow:hidden;background:#e9e9e9}
+.journey-progress progress::-webkit-progress-bar{background:#e9e9e9;border-radius:10px}
+.journey-progress progress::-webkit-progress-value{background:#a8cb36;border-radius:10px;transition:width .25s}
+.journey-progress small{display:block;margin-top:8px;color:#676767;font-size:12px}
+.journey-body{display:grid;gap:16px;min-width:0}
+.journey-body h4{font-size:clamp(20px,2.7vw,27px);line-height:1.4;margin:0;letter-spacing:-.035em;color:#20211f}
+.journey-body .play-field textarea{min-height:100px;resize:vertical;width:100%;background:#fff;border:1px solid #d2d2d2;border-radius:9px;padding:12px;font:inherit;line-height:1.6;color:#242424}
+.journey-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;border-top:1px solid #ddd;padding-top:18px;margin-top:14px}
+.journey-actions [data-action=next],.journey-actions [data-action=save]{background:#242624;color:#fff}
+.journey-hint{min-height:18px;margin-top:17px}
+.journey-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:9px}
+.journey-choices button,.journey-scale button{min-height:48px;border:1px solid #d7d7d7;background:white;color:#2a2a2a;font-size:15px;font-weight:650;padding:10px;border-radius:9px;cursor:pointer}
+.journey-choices button[aria-pressed=true],.journey-scale button[aria-pressed=true]{background:#d5f861;border-color:#93af32;color:#20211f}
+.journey-checklist{background:#e9f1d6;border-radius:10px;padding:15px 18px;color:#353b22;line-height:1.65;font-size:15px}
+.journey-checklist b{font-size:15px;font-weight:800}
+.journey-checklist p{margin:6px 0 0}
+.journey-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.journey-compare>div{display:grid;gap:9px;min-width:0}
+.journey-compare>div>strong{font-size:14px}
+.journey-compare .journey-preview{height:auto;min-height:200px;align-items:start}
+.journey-compare canvas{max-height:370px}
+.journey-report{background:#fff;border:1px solid #ddd;border-radius:14px;padding:22px;min-width:0}
+.journey-report h4{border-bottom:3px solid #d5f861;padding-bottom:13px;margin-bottom:15px}
+.journey-report section{padding:12px 0;border-bottom:1px solid #ececec}
+.journey-report section:last-child{border-bottom:0;padding-bottom:0}
+.journey-report section strong{font-size:15px;font-weight:800;color:#252525}
+.journey-report section p{font-size:15px;line-height:1.72;color:#515151;margin:6px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+.journey-tarot-deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0}
+.journey-tarot{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;min-height:175px;aspect-ratio:3/4;position:relative;color:#e9d68b;background:radial-gradient(circle at 55% 45%,#444631,#191a18 70%);border:2px solid #c5ad60;border-radius:13px;cursor:pointer;font:inherit;transition:transform .22s,background .22s}
+.journey-tarot:not(:disabled):hover{transform:translateY(-5px)}
+.journey-tarot span{font-size:clamp(32px,5vw,56px);line-height:1}
+.journey-tarot b{font-size:12px;line-height:1.4;text-align:center}
+.journey-tarot small{font-size:12px;color:#e8e8e8}
+.journey-tarot.revealed{background:#d5f861;color:#242624;border-color:#9aaf35;animation:journey-flip .3s ease-out}
+.journey-tarot.revealed small{color:#323c1e}
+.journey-tarot:disabled:not(.revealed){opacity:.5;cursor:default}
+@keyframes journey-flip{from{transform:rotateY(80deg)}to{transform:rotateY(0)}}
+.journey-picked{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.journey-picked>div{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:114px;gap:8px;padding:12px;background:#252623;border-radius:11px;color:#d5f861;text-align:center}
+.journey-picked span{font-size:34px}.journey-picked b{font-size:14px;line-height:1.5}
+.journey-questions{display:grid;gap:12px}
+.journey-questions fieldset{padding:16px;border:1px solid #dcdcdc;border-radius:10px;background:#fff;min-width:0;margin:0}
+.journey-questions legend{font-size:16px;font-weight:650;padding:4px;line-height:1.5}
+.journey-questions small{display:block;margin-top:8px;color:#616161;font-size:12px}
+.journey-scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.journey-question-title{background:#242624;border-radius:13px;padding:23px;color:#fff;display:grid;gap:11px}
+.journey-question-title span{font-size:13px;color:#d5f861;font-weight:800}
+.journey-question-title h4{color:#fff}
+.journey-question-title p{margin:0;font-size:17px;line-height:1.6}
+.journey-question-title small{color:#ddd}
+.journey-timer{display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:#e9f1d6;padding:14px;border-radius:10px}
+.journey-timer strong{font-size:31px;font-variant-numeric:tabular-nums;margin-right:8px;color:#20211f}
+.journey-timer .play-btn{font-size:14px}
+@media(max-width:650px){.journey-progress{padding:14px;margin-bottom:18px}.journey-actions{justify-content:flex-start}.journey-actions button{flex:1 1 auto}.journey-tarot-deck{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.journey-tarot{min-height:88px;aspect-ratio:2/3;border-radius:7px;gap:5px;padding:4px}.journey-tarot b{font-size:8px}.journey-tarot small{font-size:9px}.journey-tarot span{font-size:25px}.journey-report{padding:16px}.journey-compare{gap:8px}.journey-compare .journey-preview{padding:6px;min-height:100px}.journey-scale{gap:5px}.journey-questions fieldset{padding:11px}.journey-questions legend{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.journey-tarot.revealed{animation:none}.journey-progress progress::-webkit-progress-value{transition:none}}

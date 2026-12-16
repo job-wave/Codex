@@ -1,0 +1,1 @@
+(()=>{const rail=document.querySelector('#jwPlayRail');if(!rail)return;const wide=matchMedia('(min-width:1120px) and (min-height:650px)');const sync=()=>{rail.open=wide.matches};sync();wide.addEventListener?.('change',sync);rail.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(!wide.matches)rail.open=false}));})();

@@ -1,5 +1,5 @@
 (()=>{'use strict';
-function readJobContext(){try{return String(JSON.parse(localStorage.getItem('jobwave-practice-v1')||'{}').draft?.job||'').slice(0,2000)}catch{return ''}}
+function readJobContext(){try{return String(JSON.parse(localStorage.getItem('jobwave-practice-v2:'+document.querySelector('[data-practice-scope]').dataset.practiceScope)||'{}').draft?.job||'').slice(0,2000)}catch{return ''}}
 const panel=document.querySelector('#labPanel');if(!panel)return;let pending=null;
 const selected=()=>document.querySelector('.lab-tabs [aria-current="true"]')?.dataset.tab;
 function mount(){if(panel.querySelector('.practice-ai'))return;pending?.abort();pending=null;const tab=selected(),mode=tab==='essay'?'essay':tab==='interview'?'interview':['ncs','aptitude'].includes(tab)&&panel.querySelector('.lab-review')?'study':null;if(!mode)return;

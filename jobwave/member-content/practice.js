@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const D=window.JWPracticeData,P=document.querySelector('#labPanel'),S=document.querySelector('#labStatus'),key='jobwave-practice-v1';
+const D=window.JWPracticeData,P=document.querySelector('#labPanel'),S=document.querySelector('#labStatus'),key='jobwave-practice-v2:'+document.querySelector('[data-practice-scope]').dataset.practiceScope;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let saved={draft:{},history:[]};try{saved={...saved,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{}if(!Array.isArray(saved.history))saved.history=[];
 let tab='',cleanup=()=>{},quiz=null;function persist(){try{localStorage.setItem(key,JSON.stringify(saved));S.textContent='이 브라우저에 저장했습니다.'}catch{S.textContent='저장 공간을 사용할 수 없습니다. 내용을 복사하거나 내려받아 보관하세요.'}}

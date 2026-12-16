@@ -6,7 +6,7 @@
     "description": "담당 업무와 필수·우대 조건을 구분하고, 내 경험을 연결해 이번 주 준비할 일을 정합니다.",
     "duration": "25분 0초",
     "seconds": 1500,
-    "poster": "/lectures/job-posting.png",
+    "poster": "/lectures/job-posting-cb9873d0b3aa.webp",
     "bytes": 33048243,
     "materials": [
       {
@@ -51,7 +51,7 @@
     "description": "수업·아르바이트·동아리 경험에서 문제와 행동을 찾아 설명 가능한 프로젝트 한 장을 만듭니다.",
     "duration": "25분 0초",
     "seconds": 1500,
-    "poster": "/lectures/first-portfolio.png",
+    "poster": "/lectures/first-portfolio-82af4f992ca9.webp",
     "bytes": 32950611,
     "materials": [
       {
@@ -96,7 +96,7 @@
     "description": "근무 조건과 준비 정도로 지원 후보를 나누고, 실제로 쓸 수 있는 시간에 맞춰 2주 일정을 만듭니다.",
     "duration": "25분 0초",
     "seconds": 1500,
-    "poster": "/lectures/application-strategy.png",
+    "poster": "/lectures/application-strategy-85261bf2bf2e.webp",
     "bytes": 32549591,
     "materials": [
       {
@@ -141,7 +141,7 @@
     "description": "공식 시험 안내를 읽고 조건 해석·수리 문제를 풀며, 틀린 이유를 다음 공부 계획으로 바꿉니다.",
     "duration": "25분 0초",
     "seconds": 1500,
-    "poster": "/lectures/aptitude-ncs-start.png",
+    "poster": "/lectures/aptitude-ncs-start-5596360f76f8.webp",
     "bytes": 33022239,
     "materials": [
       {
@@ -186,7 +186,7 @@
     "description": "업무의 완료 기준을 확인하고, 메일·진행 보고·질문·회의록과 일정 관리 양식을 직접 작성합니다.",
     "duration": "25분 0초",
     "seconds": 1500,
-    "poster": "/lectures/new-hire-basics.png",
+    "poster": "/lectures/new-hire-basics-2282cf40ce0b.webp",
     "bytes": 33468823,
     "materials": [
       {
@@ -231,7 +231,7 @@
     "description": "관심과 수행 경험, 피드백과 생활 조건을 나누어 보고 다음에 확인할 작은 진로 질문을 만듭니다.",
     "duration": "25분 0초",
     "seconds": 1500,
-    "poster": "/lectures/interests-strengths.png",
+    "poster": "/lectures/interests-strengths-ca0ec619be49.webp",
     "bytes": 32996692,
     "materials": [
       {
@@ -276,7 +276,7 @@
     "description": "전공에서 배운 것과 직무의 조건을 비교하고, 유지·추가 학습·전공 변경의 선택지를 살펴봅니다.",
     "duration": "25분 0초",
     "seconds": 1500,
-    "poster": "/lectures/major-career-options.png",
+    "poster": "/lectures/major-career-options-4b44facb6195.webp",
     "bytes": 32852163,
     "materials": [
       {
@@ -321,7 +321,7 @@
     "description": "기획·영업·마케팅·인사·개발을 실제 행동과 결과물로 비교하고, 더 알아볼 질문과 체험을 정합니다.",
     "duration": "25분 0초",
     "seconds": 1500,
-    "poster": "/lectures/understand-job-roles.png",
+    "poster": "/lectures/understand-job-roles-ce76530c655a.webp",
     "bytes": 32389957,
     "materials": [
       {
@@ -366,7 +366,7 @@
     "description": "확인할 질문 하나를 골라 인터뷰와 작은 과제, 관찰 기준과 4주 실행 계획을 설계합니다.",
     "duration": "25분 0초",
     "seconds": 1500,
-    "poster": "/lectures/career-experiments.png",
+    "poster": "/lectures/career-experiments-05c3d09f5520.webp",
     "bytes": 32630518,
     "materials": [
       {
@@ -411,7 +411,7 @@
     "description": "학년별 탐색과 경험의 흐름을 살펴보고, 현재의 시간과 생활 조건에 맞춘 학기 계획을 만듭니다.",
     "duration": "25분 0초",
     "seconds": 1500,
-    "poster": "/lectures/college-year-plan.png",
+    "poster": "/lectures/college-year-plan-c8cd3a3338ef.webp",
     "bytes": 32541605,
     "materials": [
       {
@@ -456,7 +456,7 @@
     "description": "목표·맥락·조건·출력 형식으로 요청문을 쓰고, 결과를 검토하며 다음에도 쓸 양식으로 다듬습니다.",
     "duration": "25분 0초",
     "seconds": 1500,
-    "poster": "/lectures/ai-prompting-basics.png",
+    "poster": "/lectures/ai-prompting-basics-spacing-v2.webp",
     "bytes": 32459731,
     "materials": [
       {
@@ -501,7 +501,7 @@
     "description": "과제의 허용 범위를 확인하고 조사 질문, 실제 출처, 요약과 개요를 근거표로 연결합니다.",
     "duration": "25분 0초",
     "seconds": 1500,
-    "poster": "/lectures/ai-study-research.png",
+    "poster": "/lectures/ai-study-research-3cab65bd5bb4.webp",
     "bytes": 32194144,
     "materials": [
       {
@@ -546,7 +546,7 @@
     "description": "가상의 운영 자료로 사실과 해석을 나누고, 보고서 한 장과 5장 발표의 구조를 만듭니다.",
     "duration": "25분 0초",
     "seconds": 1500,
-    "poster": "/lectures/ai-reports-presentations.png",
+    "poster": "/lectures/ai-reports-presentations-09600aa31bf4.webp",
     "bytes": 32076678,
     "materials": [
       {
@@ -591,7 +591,7 @@
     "description": "여섯 건의 가상 거래로 데이터 정리와 조건 합계·건수 수식을 연습하고 손계산으로 검산합니다.",
     "duration": "25분 0초",
     "seconds": 1500,
-    "poster": "/lectures/ai-excel-data.png",
+    "poster": "/lectures/ai-excel-data-181f7d220c39.webp",
     "bytes": 31952383,
     "materials": [
       {
@@ -636,7 +636,7 @@
     "description": "공개 근거로 기업을 분석하고 공고와 경험을 연결해, 준비 계획과 면접 복습 기록을 만듭니다.",
     "duration": "25분 0초",
     "seconds": 1500,
-    "poster": "/lectures/ai-job-search-workflow.png",
+    "poster": "/lectures/ai-job-search-workflow-81522af41808.webp",
     "bytes": 33247741,
     "materials": [
       {

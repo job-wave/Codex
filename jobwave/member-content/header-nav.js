@@ -12,7 +12,7 @@
  panels.career.insertAdjacentHTML('beforeend','<button data-home-tool="assessment">커리어 진단</button><button data-home-tool="plan">커리어 플랜</button><button data-home-tool="records">경험·성과 기록</button>');if(guide)panels.career.append(guide);panels.career.insertAdjacentHTML('beforeend','<a href="/company">회사 소개</a>');
  panels.discover.insertAdjacentHTML('beforeend','<a href="/resources">실용 정보 · 일정·지원·교육</a>');if(original.today){original.today.textContent='채용공고';original.today.classList.add('site-nav-direct');nav.prepend(original.today)}move('calendar','discover');if(insight)panels.discover.append(insight);
  move('prep','support');move('saved','support');
- panels.support.insertAdjacentHTML('beforeend','<a href="/lectures">실전 취업특강 · 영상 강의</a><a href="/practice">취업연습실 · 자소서·검사·면접</a><button data-view="essay" data-nav-essay>잡웨이브 자소서</button><button data-consult-jump>무료 HR 상담</button>');
+ panels.support.insertAdjacentHTML('beforeend','<a href="/lectures">실전 취업특강 · 영상 강의</a><a href="/interview-lab">면접 전문관 · 유형별 30강</a><a href="/practice">취업연습실 · 자소서·검사·면접</a><button data-view="essay" data-nav-essay>잡웨이브 자소서</button><button data-consult-jump>무료 HR 상담</button>');
  nav.addEventListener('click',e=>{const b=e.target.closest('.site-nav-panel [data-view],.site-nav-direct[data-view]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();showView(b.dataset.view)},true);
  function close(focus=false){nav.querySelectorAll('.site-nav-group[open]').forEach(d=>{d.open=false;if(focus)d.querySelector('summary').focus()})}
  nav.addEventListener('click',e=>{if(e.target.closest('.site-nav-panel button,.site-nav-panel a'))close()});

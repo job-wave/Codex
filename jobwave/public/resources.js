@@ -24,13 +24,32 @@ function icsEscape(s){return s.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replac
 function foldIcs(line){const out=[];let part='',bytes=0;for(const char of line){const size=new TextEncoder().encode(char).length;if(bytes+size>75){out.push(part);part=' ';bytes=1}part+=char;bytes+=size}out.push(part);return out.join('\r\n')}
 function eventIcs(v){const timed=v.at.includes('T');const start=timed?new Date(v.at).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''):v.at.replace(/-/g,'');const end=timed?'':new Date(Date.parse(v.at+'T00:00:00Z')+86400000).toISOString().slice(0,10).replace(/-/g,'');return ['BEGIN:VEVENT','UID:'+encodeURIComponent(v.id)+'@jobwave.kr','DTSTAMP:20261026T000000Z',timed?'DTSTART:'+start:'DTSTART;VALUE=DATE:'+start,...(end?['DTEND;VALUE=DATE:'+end]:[]),'SUMMARY:'+icsEscape(v.exam+' '+v.session+' '+v.type),'DESCRIPTION:'+icsEscape('한국시간 기준. 공식 원문에서 변경 사항을 확인하세요.\n'+v.url),'URL:'+v.url,'END:VEVENT'].join('\r\n')}
 if(!$('#examCalendar'))return;
-let all=[],month=koreaDay().slice(0,7),selected='';
+const params=new URLSearchParams(location.search);
+const ex=$('#examFilter'),kind=$('#eventFilter'),exportExams=$('#exportExams');
+function restoreFilter(control,key){const value=params.get(key);if([...control.options].some(option=>option.value===value))control.value=value}
+restoreFilter(ex,'exam');restoreFilter(kind,'event');
+const validMonth=/^(?:19|20|21)\d{2}-(?:0[1-9]|1[0-2])$/;
+let month=validMonth.test(params.get('month')||'')?params.get('month'):koreaDay().slice(0,7);
+const day=params.get('day')||'';
+let selected=day.startsWith(month+'-')&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&Number.isFinite(Date.parse(day))&&new Date(day).toISOString().slice(0,10)===day?day:'';
+let all=[];
+function destination(){
+ const query=new URLSearchParams({month});
+ if(ex.value!=='all')query.set('exam',ex.value);
+ if(kind.value!=='all')query.set('event',kind.value);
+ if(selected)query.set('day',selected);
+ return '/resources/exams?'+query.toString();
+}
+function remember(){history.replaceState(history.state,'',destination()+location.hash)}
 const display=v=>v.at.includes('T')?new Date(v.at).toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false})+' KST':'시각은 원문 확인';
 const filtered=()=>all.filter(v=>v.at.startsWith(month)&&($('#examFilter').value==='all'||v.exam===$('#examFilter').value)&&($('#eventFilter').value==='all'||v.type===$('#eventFilter').value)).sort((a,b)=>a.at.localeCompare(b.at)||a.exam.localeCompare(b.exam));
 function rows(events){return events.map(v=>`<a class="exam-event" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer"><time datetime="${esc(v.at)}">${esc(v.at.slice(5,10).replace('-','/'))}<small>${display(v)}</small></time><span><b>${esc(v.exam)} <small>${esc(v.session)}</small></b><span class="event-kind ${v.type.includes('마감')?'closing':''}">${esc(v.type)}</span></span><span aria-hidden="true">↗</span></a>`).join('')}
 function render(){const events=filtered(),[year,mo]=month.split('-').map(Number),offset=new Date(Date.UTC(year,mo-1,1)).getUTCDay(),days=new Date(Date.UTC(year,mo,0)).getUTCDate();$('#calendarMonth').textContent=`${year}년 ${mo}월`;let markup=['일','월','화','수','목','금','토'].map(x=>`<span class="calendar-weekday">${x}</span>`).join('');for(let i=0;i<offset;i++)markup+='<span class="calendar-blank" aria-hidden="true"></span>';for(let day=1;day<=days;day++){const date=month+'-'+String(day).padStart(2,'0'),list=events.filter(v=>v.at.startsWith(date));markup+=`<button class="calendar-day ${date===koreaDay()?'today':''} ${date===selected?'selected':''}" data-calendar-day="${date}" aria-pressed="${date===selected}" aria-label="${mo}월 ${day}일, 일정 ${list.length}건"><b>${day}</b>${list.length?`<span class="calendar-label">${esc(list[0].exam)}${list.length>1?' +'+(list.length-1):''}</span><small class="calendar-dot" aria-hidden="true"></small>`:''}</button>`}$('#examCalendar').innerHTML=markup;$('#examList').innerHTML=events.length?rows(events):'<p class="resource-note-box">이번 달에 확인된 일정이 없습니다. 미등록 일정일 수 있으니 아래 시행 기관의 공식 조회도 확인하세요.</p>';$('#calendarSelected').innerHTML=selected?`<h3>${selected} 일정</h3>${rows(events.filter(v=>v.at.startsWith(selected)))||'<p>이 날짜에 등록된 일정이 없어요.</p>'}`:'';$('#exportExams').disabled=!events.length}
-function move(n){const d=new Date(month+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+n);month=d.toISOString().slice(0,7);selected='';render()}
-$('#calendarPrev').onclick=()=>move(-1);$('#calendarNext').onclick=()=>move(1);['examFilter','eventFilter'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{selected='';render()}));$('#examCalendar').addEventListener('click',ev=>{const d=ev.target.closest('[data-calendar-day]');if(d){selected=d.dataset.calendarDay;render();document.querySelector(`[data-calendar-day="${selected}"]`).focus()}});
-$('#exportExams').onclick=()=>save(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//JOBWAVE//Exam Calendar//KO','CALSCALE:GREGORIAN',...filtered().map(eventIcs),'END:VCALENDAR'].map(block=>block.split('\r\n').map(foldIcs).join('\r\n')).join('\r\n')+'\r\n','jobwave-exams-'+month+'.ics','text/calendar;charset=utf-8');
-fetch('/practical-resources.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{all=data.exams;render()}).catch(()=>{$('#examCalendar').innerHTML='<p>일정을 불러오지 못했어요. 새로고침하거나 아래 공식 조회를 이용해 주세요.</p>';$('#exportExams').disabled=true});
+function move(n){const d=new Date(month+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+n);const next=d.toISOString().slice(0,7);if(!validMonth.test(next))return;month=next;selected='';remember();render()}
+$('#calendarPrev').onclick=()=>move(-1);$('#calendarNext').onclick=()=>move(1);['examFilter','eventFilter'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{selected='';remember();render()}));$('#examCalendar').addEventListener('click',ev=>{const d=ev.target.closest('[data-calendar-day]');if(d){selected=d.dataset.calendarDay;remember();render();document.querySelector(`[data-calendar-day="${selected}"]`).focus()}});
+exportExams.onclick=()=>{
+ if(exportExams.dataset.member!=='true'){location.assign('/login?next='+encodeURIComponent(destination()+'#exam-calendar-tools'));return}
+ save(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//JOBWAVE//Exam Calendar//KO','CALSCALE:GREGORIAN',...filtered().map(eventIcs),'END:VCALENDAR'].map(block=>block.split('\r\n').map(foldIcs).join('\r\n')).join('\r\n')+'\r\n','jobwave-exams-'+month+'.ics','text/calendar;charset=utf-8');
+};
+try{all=JSON.parse($('#examEvents').textContent);render()}catch{$('#examCalendar').innerHTML='<p>일정을 불러오지 못했어요. 위 시행 기관의 공식 일정을 확인해 주세요.</p>';exportExams.disabled=true}
 })();

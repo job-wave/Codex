@@ -1,0 +1,1 @@
+export const serviceNavigation='<nav aria-label="주 메뉴"><a href="/#todayJobs">채용공고</a><a href="/career-hub">커리어 가이드</a><a href="/learning">강의실</a><a href="/training">실전 연습실</a><a class="jw-play-nav" href="/ai-play">AI PLAY</a><a href="/opportunities">취업정보</a><a href="/company">회사 소개</a></nav>';

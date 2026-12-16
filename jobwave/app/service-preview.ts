@@ -14,7 +14,7 @@ function preview(title:string,description:string,groups:string,path:string){
 }
 
 export function practicePreview(){
- return preview('취업연습실','필요한 연습을 골라 보세요. 도구 사용과 연습 기록은 로그인 후 이용할 수 있어요.',group('연습 도구',[
+ return preview('취업연습실','자소서 작성부터 모의면접까지 직접 연습할 수 있습니다. 연습 도구는 로그인 후 이용하세요.',group('연습 도구',[
   {title:'자소서 연습',description:'지원 직무에 맞게 경험을 정리하고 자소서 초안을 써 보세요.',destination:'/practice#essay'},
   {title:'인적성 모의검사',description:'언어·수리·추리 문제를 풀고 정답과 해설을 확인하세요.',destination:'/practice#aptitude'},
   {title:'NCS 모의검사',description:'의사소통·수리·문제해결 등 직업기초능력 문항을 연습하세요.',destination:'/practice#ncs'},
@@ -26,5 +26,5 @@ export function practicePreview(){
 
 export function resourcesPreview(){
  const groups=[['student','대학생·취업준비생'],['professional','직장인']].map(([audience,title])=>group(title,sections.filter(s=>s.audience===audience).map(s=>({title:s.title,description:s.description,destination:'/resources/'+s.slug})))).join('');
- return preview('실용 정보','어떤 정보가 있는지 먼저 살펴보세요. 상세 일정, 지원 조건, 실무 예제는 로그인 후 확인할 수 있어요.',groups,'/resources');
+ return preview('실용 정보','시험 일정은 로그인 없이 확인할 수 있습니다. 다른 상세 정보와 실무 예제는 로그인 후 이용하세요.',groups,'/resources');
 }

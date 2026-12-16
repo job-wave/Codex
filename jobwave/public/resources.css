@@ -6,3 +6,28 @@
 @media(max-width:1000px){.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.cert-grid{grid-template-columns:1fr;gap:12px}.cert-card summary{min-height:175px;padding:20px;gap:10px}.cert-name{font-size:18px}.cert-summary-bottom{padding-top:2px}.cert-body{padding:0 20px 8px}.cert-body .resource-facts>div{grid-template-columns:70px 1fr;gap:8px}.cert-heading h2{font-size:22px}.cert-heading-mark{width:45px;height:45px;font-size:27px}.cert-heading .eyebrow{font-size:9px;letter-spacing:.1em}.cert-heading p{font-size:12px}.cert-toolbar{padding:15px;gap:13px}.cert-toolbar label{min-width:120px}.cert-toolbar .cert-search{flex-basis:100%}.exam-view-tabs{margin:20px 0 25px;gap:25px}.exam-view-tabs button{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.cert-toggle{transition:none}}
+
+.next-exam-registration{margin:0 0 32px}
+.next-exam-registration>h2{margin:0 0 8px}
+.next-exam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.next-exam-card{min-width:0;padding:20px;background:#fff;border:1px solid #d9e3d6;border-radius:16px;overflow-wrap:anywhere}
+.next-exam-card h3{margin:0 0 10px;color:#173f30}
+.next-exam-card p{font-size:14px;margin:0 0 8px;color:#47564b}
+.next-exam-card dl{margin:0 0 10px;font-size:14px}
+.next-exam-card dl div{display:grid;grid-template-columns:105px minmax(0,1fr);gap:8px;margin:4px 0}
+.next-exam-card dt{color:#47564b}
+.next-exam-card dd{margin:0;font-weight:650}
+.next-exam-window+.next-exam-window{padding-top:9px;border-top:1px solid #d9e3d6}
+.next-exam-card .resource-source{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+#exam-calendar-tools{scroll-margin-top:110px}
+.resource-page[data-resource-theme=exams] .resource-detail-icon>svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.5}
+@media(max-width:680px){
+ .next-exam-grid{grid-template-columns:minmax(0,1fr)}
+ .next-exam-card{padding:14px}
+ .resource-page[data-resource-theme=exams] #guideMain{padding-inline:16px}
+ .resource-page[data-resource-theme=exams] .resource-detail-heading{padding-block:8px;margin-bottom:18px}
+ .resource-page[data-resource-theme=exams] .resource-detail-icon{display:none}
+ #exam-calendar-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #exam-calendar-tools label,#exam-calendar-tools select{width:100%;min-width:0}
+ #exportExams{grid-column:1/-1;justify-self:start;min-height:44px}
+}

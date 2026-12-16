@@ -4,7 +4,7 @@ import { emailIdentity } from '../email-auth';
 import { cookies } from 'next/headers';
 import { ACCESS_COOKIE, REFRESH_COOKIE } from '../email-auth';
 export const config=()=>env as unknown as {DB:D1Database;CONSULTATION_ADMIN_EMAIL?:string;JOB_REFRESH_TOKEN?:string;WORK24_API_KEY?:string;SARAMIN_ACCESS_KEY?:string;OPENAI_API_KEY?:string;OPENAI_MODEL?:string;OPENAI_KEY_CIPHERTEXT?:string;OPENAI_KEY_PKCS8?:string};
-export const json=(body:unknown,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+export const json=(body:unknown,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer'}});
 export async function identity(){const jar=await cookies();if(jar.has(ACCESS_COOKIE)||jar.has(REFRESH_COOKIE))return emailIdentity();return getChatGPTUser()}
 export function sameOrigin(req:Request){return req.headers.get('origin')===new URL(req.url).origin}
 export async function body(req:Request,max=100000){const text=await req.text();if(text.length>max)throw new Error('too_large');return JSON.parse(text)}

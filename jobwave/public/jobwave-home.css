@@ -1,0 +1,150 @@
+/* JOBWAVE – MAKE YOUR NEXT. Public landing page. */
+:root{--jw-ink:#20211f;--jw-charcoal:#282a28;--jw-lime:#d5f861;--jw-line:#e5e5e5}
+body:has(.jw-home){background:#fff;color:var(--jw-ink)}
+body:has(.jw-home) .entry-header{max-width:1440px!important;padding:16px 32px!important;min-height:68px!important}
+body:has(.jw-home) .entry-logo{font-size:clamp(25px,2.4vw,34px)!important;font-weight:900!important;letter-spacing:-.07em!important;color:var(--jw-ink)!important;gap:6px!important}
+body:has(.jw-home) .entry-logo>span{background:var(--jw-ink)!important;color:var(--jw-lime)!important}
+body:has(.jw-home) .entry-header nav a{color:#252525!important;font-size:14px;font-weight:650}
+body:has(.jw-home) .entry-header>.entry-button{background:var(--jw-ink)!important;color:#fff!important;border-color:var(--jw-ink)!important;border-radius:8px!important}
+body .next-landing.jw-home{max-width:1440px!important;margin:auto!important;padding:16px 32px 64px!important;color:var(--jw-ink);background:#fff!important}
+.jw-home .jw-hero{position:relative;min-height:290px;display:flex;align-items:center;background:#242524 url('/visuals/jobwave-portal.jpg') center right/cover no-repeat;border-radius:12px;overflow:hidden;text-align:left;padding:clamp(28px,4.5vw,66px);color:#fff;isolation:isolate}
+.jw-home .jw-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,23,22,.55),transparent 75%);z-index:-1;pointer-events:none}
+.jw-home .jw-hero-copy{max-width:58%;position:relative}
+.jw-home .jw-slogan{color:var(--jw-lime);font-size:clamp(18px,2vw,29px);font-weight:900;letter-spacing:-.03em;margin:0 0 8px}
+.jw-home .jw-hero h1{font-size:clamp(32px,4.15vw,58px);font-weight:850;letter-spacing:-.065em;line-height:1.12;margin:0 0 12px;color:#fff;word-break:keep-all;text-wrap:balance}
+.jw-home .jw-hero-copy>p:not(.jw-slogan){color:#e3e3e3;font-size:clamp(14px,1.4vw,19px);line-height:1.65;margin:0 0 24px}
+.jw-actions{display:flex;gap:12px;flex-wrap:wrap}
+.jw-actions>a{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:12px clamp(16px,2vw,30px);font-weight:750;font-size:16px;border-radius:9px;color:var(--jw-ink);background:#fff;transition:transform .18s,background .18s}
+.jw-actions>a:first-child{background:var(--jw-lime)}
+.jw-actions>a:hover{transform:translateY(-2px);background:#e4ff8b}
+.jw-home .jw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.jw-home .jw-jobs{padding:18px 0 0;scroll-margin-top:90px}
+.jw-home .jw-search{max-width:920px;margin:0 auto 22px;display:flex;align-items:center;gap:12px;border:1px solid #c8c8c8;border-radius:10px;padding:5px 5px 5px 18px;min-width:0;background:#fff}
+.jw-search>span{flex:0 0 23px;display:grid;place-items:center}
+.jw-search svg{width:23px;height:23px}
+.jw-home .jw-search input{flex:1;min-width:0;padding:12px 0;border:0;background:transparent;font-size:16px;color:#222;outline-offset:3px}
+.jw-home .jw-search button{border:0;background:var(--jw-ink);color:#fff;font-weight:700;padding:12px 25px;border-radius:7px;cursor:pointer}
+.jw-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.jw-home .jw-section-heading h2{font-size:clamp(24px,2.4vw,33px);font-weight:800;letter-spacing:-.045em;margin:0}
+.jw-filters{display:flex;gap:8px;flex-wrap:wrap}
+.jw-filters a{padding:8px 19px;background:#f5f5f5;border:1px solid #ebebeb;border-radius:20px;font-weight:650;font-size:14px;white-space:nowrap}
+.jw-filters a[aria-current=true]{background:var(--jw-ink);color:white;border-color:var(--jw-ink)}
+.jw-job-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.jw-job{display:flex;min-width:0;flex-direction:column;gap:8px;padding:18px 20px;border:1px solid var(--jw-line);border-radius:10px;transition:border-color .2s,transform .2s;background:#fff}
+.jw-job:hover{border-color:var(--jw-ink);transform:translateY(-2px)}
+.jw-job-company{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-weight:750}
+.jw-job-company>span{min-width:0;overflow-wrap:anywhere}
+.jw-job-company>b{flex:none;white-space:nowrap;background:#edfcae;color:var(--jw-ink);padding:4px 9px;border-radius:6px;font-size:12px}
+.jw-job h3{font-size:17px;font-weight:750;line-height:1.45;letter-spacing:-.025em;margin:0;overflow-wrap:anywhere}
+.jw-job p{font-size:13px;color:#656565;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.jw-job small{font-size:12px;color:#666;margin-top:auto}
+.jw-job-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;font-size:13px;color:#686868}
+.jw-job-bottom>a{color:#242424;font-weight:750;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.jw-empty{grid-column:1/-1;padding:24px;background:#f6f6f6;border-radius:10px;margin:0;color:#535353}
+.jw-quick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:25px 0 34px}
+.jw-quick>a{display:flex;align-items:center;gap:10px;min-width:0;background:#f4f4f4;border:1px solid transparent;border-radius:10px;padding:15px 12px;transition:border-color .18s,background .18s}
+.jw-quick>a:hover{border-color:#cbdc82;background:#f5fbdf}
+.jw-icon{display:grid;place-items:center;flex:none;width:32px;height:32px}
+.jw-icon svg{width:30px;height:30px}
+.jw-quick strong,.jw-quick small{display:block;overflow-wrap:anywhere}
+.jw-quick strong{font-size:15px;font-weight:750;letter-spacing:-.035em}
+.jw-quick small{font-size:12px;line-height:1.4;color:#626262;margin-top:4px}
+body .jw-home .home-collection.home-lectures{padding:0 0 25px!important;margin:0!important;background:#fff!important}
+body .jw-home .home-lectures .home-collection-inner{max-width:none!important;margin:0!important;padding:0!important}
+body .jw-home .home-lectures .home-collection-heading{text-align:left!important;margin:0 0 14px!important;display:flex;gap:15px;align-items:baseline;flex-wrap:wrap}
+body .jw-home .home-lectures .home-collection-heading h2{font-size:clamp(25px,2.5vw,33px)!important;line-height:1.25;margin:0!important;color:var(--jw-ink)!important}
+body .jw-home .home-lectures .home-collection-heading span{font-size:14px;color:#666}
+body .jw-home .home-lecture-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+body .jw-home .home-lecture-grid .home-lecture-card{display:flex!important;flex-direction:column!important;grid-column:auto!important;background:#fff!important;border:1px solid var(--jw-line)!important;border-radius:10px!important;min-height:0!important;overflow:hidden}
+body .jw-home .home-lecture-grid .home-lecture-card>img{order:-1;width:100%!important;display:block;aspect-ratio:16/9;object-fit:cover!important;height:auto!important}
+body .jw-home .home-lecture-copy{padding:14px!important;color:var(--jw-ink)!important}
+body .jw-home .home-lecture-copy h3{font-size:18px!important;color:var(--jw-ink)!important;line-height:1.4;margin:7px 0!important}
+body .jw-home .home-lecture-copy .home-lecture-meta{color:#606060!important;font-size:13px}
+body .jw-home .home-lecture-copy .home-lecture-desc{color:#5e5e5e!important;font-size:13px;line-height:1.5}
+body .jw-home .home-collection-action,body .jw-home .home-collection-more{color:#262626!important}
+body .jw-home .career-audience-overview{margin-top:32px}
+body .jw-home .career-audience-panel{background:#f7f7f7!important;color:#242424!important;border-color:#e5e5e5!important}
+body .jw-home .career-start-link{background:#282a28!important;color:#fff!important}
+body .jw-home .career-audience-name,body .jw-home .home-roadmap-icon{color:#242424!important;background:#e9fbb8!important}
+body .jw-home .career-outcome{background:#ebebeb!important;color:#242424!important}
+body .jw-home :is(a,button,input):focus-visible{outline:3px solid #a2c72d!important;outline-offset:3px}
+@media(min-width:1250px){.jw-home .jw-hero{min-height:300px}}
+@media(max-width:1050px){.jw-quick{grid-template-columns:repeat(3,minmax(0,1fr))}.jw-home .jw-hero-copy{max-width:66%}}
+@media(max-width:760px){body .next-landing.jw-home{padding:12px 18px 48px!important}body:has(.jw-home) .entry-header{padding:12px 18px!important}.jw-home .jw-hero{min-height:350px;padding:25px 22px;align-items:flex-start;background-position:75% center}.jw-home .jw-hero:before{background:linear-gradient(90deg,rgba(24,24,24,.92),rgba(24,24,24,.4) 85%)}.jw-home .jw-hero-copy{max-width:100%}.jw-home .jw-hero h1{max-width:12em}.jw-home .jw-hero-copy>p:not(.jw-slogan){max-width:22em}.jw-job-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jw-job-bottom{align-items:flex-start;flex-direction:column;gap:8px}.jw-section-heading{align-items:flex-start;flex-direction:column}.jw-filters a{padding:8px 16px}.jw-search input{font-size:14px!important}.jw-search button{padding:12px 16px!important}body .jw-home .home-lecture-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:480px){.jw-job-grid{grid-template-columns:minmax(0,1fr)}.jw-actions{gap:8px}.jw-actions>a{font-size:14px;padding:11px 13px;min-height:44px}.jw-quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.jw-quick>a{padding:13px 10px}.jw-icon{width:27px;height:27px}.jw-icon svg{width:25px;height:25px}.jw-quick strong{font-size:14px}.jw-quick small{font-size:11px}.jw-search{padding-left:10px!important;gap:7px!important}.jw-search>span{flex-basis:18px}.jw-search svg{width:18px;height:18px}body .jw-home .home-lecture-copy{padding:10px!important}body .jw-home .home-lecture-copy h3{font-size:15px!important}body .jw-home .home-lecture-copy .home-lecture-desc{display:none}}
+@media(prefers-reduced-motion:reduce){.jw-home *{animation:none!important;transition:none!important}}
+
+/* Layout QA: consistent card heights, readable roadmap, and rhythmic spacing. */
+body .jw-home .home-lecture-grid{align-items:stretch!important}
+body .jw-home .home-lecture-grid .home-lecture-card{height:100%;align-items:stretch!important;transform:none!important}
+body .jw-home .home-lecture-grid .home-lecture-card>img{margin:0!important;border-radius:0!important;flex:none;aspect-ratio:16/9!important;object-fit:contain!important;background:#f5f5f5}
+body .jw-home .home-lecture-grid .home-lecture-copy{display:flex!important;flex:1 1 auto;flex-direction:column;gap:0;padding:18px!important;min-width:0}
+body .jw-home .home-lecture-copy .home-lecture-meta{line-height:1.5;margin:0 0 9px!important}
+body .jw-home .home-lecture-copy h3{line-height:1.45!important;margin:0 0 10px!important;overflow-wrap:break-word}
+body .jw-home .home-lecture-copy .home-lecture-desc{line-height:1.65!important;margin:0 0 16px!important}
+body .jw-home .home-lecture-copy .home-collection-action{margin-top:auto!important;padding-top:8px!important;align-self:flex-start;line-height:1.5}
+body .jw-home .home-collection-more{margin:22px auto 0!important;border-color:#dedede!important;border-radius:9px!important}
+body .jw-home .home-collection-more:hover{background:#f3f3f3!important}
+body .jw-home .career-audience-overview{max-width:none!important;padding:0!important;margin:44px 0 46px!important;scroll-margin-top:100px}
+body .jw-home .career-overview-intro{margin:0 0 24px!important;padding:0!important}
+body .jw-home :is(.career-overview-intro,.home-service-collection) .home-collection-heading{margin:0 0 20px!important;text-align:center!important}
+body .jw-home :is(.career-overview-intro,.home-service-collection) .home-collection-heading h2{font-size:clamp(26px,3.3vw,40px)!important;line-height:1.3!important;margin:8px 0 10px!important}
+body .jw-home :is(.career-overview-intro,.home-service-collection) .home-collection-heading p{color:#535353!important;line-height:1.5}
+body .jw-home .career-overview-intro nav a{color:#505050!important;line-height:1.6}
+body .jw-home .career-audience-grid{gap:18px}
+body .jw-home .career-audience-panel{padding:clamp(22px,3vw,36px)!important;--roadmap-track:#c7c7c7;background:#f7f7f7!important;border:1px solid #e5e5e5!important}
+body .jw-home .career-audience-panel .career-audience-name{align-self:flex-start;display:inline-flex;padding:6px 13px!important;border-radius:6px!important;font-weight:700!important;font-size:13px!important;line-height:1.35}
+body .jw-home .career-audience-panel h2{margin:16px 0 20px!important;line-height:1.4!important;word-break:keep-all;color:#222!important}
+body .jw-home .career-audience-panel .career-reason{color:#575757!important;line-height:1.8;margin-bottom:24px!important}
+body .jw-home .career-audience-panel .career-reason>b{color:#2b2b2b!important;font-size:14px;margin-bottom:7px}
+body .jw-home .career-audience-panel .career-roadmap>li>b{color:#555!important;font-size:13px;font-weight:650}
+body .jw-home .career-audience-panel .career-roadmap strong{color:#272727!important;line-height:1.5;font-size:14px}
+body .jw-home .career-audience-panel .career-roadmap p{color:#575757!important;line-height:1.65;font-size:13px}
+body .jw-home .career-audience-panel .career-outcome{border:0!important;border-radius:9px;padding:16px 18px!important;margin:12px 0 16px!important;background:#eee!important}
+body .jw-home .career-audience-panel .career-outcome>b{color:#414141!important;font-weight:700}
+body .jw-home .career-audience-panel .career-outcome>p{color:#555!important;margin:6px 0 0!important;line-height:1.65}
+body .jw-home .career-audience-panel .career-start-link{padding:13px 16px!important;border:0!important;border-radius:8px!important;line-height:1.5;font-weight:650}
+body .jw-home .career-audience-panel .career-panel-note{color:#666!important;font-size:12px!important;line-height:1.6;margin-top:11px}
+body .jw-home .home-collection.home-service-collection{background:#fff!important;padding:0!important;margin:0 0 48px!important}
+body .jw-home .home-service-collection .home-collection-inner{max-width:none!important;padding:0!important;margin:0!important}
+body .jw-home .home-service-list{max-width:none!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;margin:0!important;align-items:stretch}
+body .jw-home .home-service-list>li:last-child{grid-column:auto!important}
+body .jw-home .home-service-list>li>a,body .jw-home .home-service-list>li:last-child>a{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important;padding:22px!important;border:1px solid #e5e5e5!important;border-radius:10px!important;height:100%;width:100%}
+body .jw-home .home-service-list .home-service-icon{background:#f0f0f0!important;color:#242424!important}
+body .jw-home .home-service-list h3{line-height:1.45!important;margin:0!important}
+body .jw-home .home-service-list p{color:#595959!important;line-height:1.7!important;margin:7px 0 0!important}
+body .jw-home .home-service-list .home-collection-action,body .jw-home .home-service-list>li:last-child .home-collection-action{margin-top:auto!important;padding-top:8px}
+body .jw-home .career-preview-section{max-width:940px!important;width:100%!important;margin:0 auto 8px!important}
+body .jw-home .career-preview-section>h2{line-height:1.4!important;margin:0 0 8px!important}
+body .jw-home .career-preview-section>p{color:#595959!important;line-height:1.7!important;margin-bottom:22px!important}
+body .jw-home .next-showcase{background:#282a28!important;border-radius:12px!important}
+body .jw-home .next-app-main h3{color:#222!important}
+body .jw-home .next-app-layout .selected{background:#e9fbb8!important;color:#252525!important}
+body .jw-home .next-showcase-caption{color:#ddd!important}
+@media(min-width:1100px){body .jw-home .career-audience-panel .career-reason{min-height:106px}.jw-home .career-roadmap{min-height:185px}}
+@media(max-width:1000px){body .jw-home .home-lecture-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:760px){
+ body:has(.jw-home) .entry-header{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:6px 12px!important;padding:12px 18px 8px!important}
+ body:has(.jw-home) .entry-header>nav{grid-column:1/-1!important;grid-row:2!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;justify-items:stretch!important;padding:0!important;width:100%!important}
+ body:has(.jw-home) .entry-header>nav a{font-size:12px!important;min-height:29px!important;line-height:1.4!important;padding:5px 2px!important;justify-content:center!important;text-align:center!important;white-space:normal!important}
+ body:has(.jw-home) .entry-header>.entry-button{grid-column:2!important;grid-row:1!important;padding:10px 12px!important;min-height:38px!important;font-size:12px!important}
+ body .jw-home .career-audience-overview{margin:32px 0 34px!important}
+ body .jw-home .career-audience-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ body .jw-home .home-service-list{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ body .jw-home .home-service-list>li>a,body .jw-home .home-service-list>li:last-child>a{padding:18px!important}
+ body .jw-home .home-collection.home-service-collection{margin-bottom:34px!important}
+ body .jw-home .home-lecture-grid .home-lecture-copy{padding:13px!important}
+ body .jw-home .home-lecture-copy h3{font-size:16px!important;line-height:1.45!important}
+ body .jw-home .home-lecture-copy .home-lecture-meta{font-size:12px!important}
+ body .jw-home .home-lecture-copy .home-lecture-desc{display:none}
+}
+@media(max-width:350px){body .jw-home .home-lecture-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+/* Recommended keyword links – intentionally sized to match the search bar. */
+.jw-home .jw-search{margin-bottom:12px}
+.jw-home .jw-recommended-tags{max-width:920px;margin:0 auto 28px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.jw-home .jw-tag-label{font-size:13px;font-weight:700;color:#555;margin-right:3px;white-space:nowrap}
+.jw-home .jw-recommended-tags>a{display:inline-flex;align-items:center;gap:2px;padding:7px 12px;min-height:34px;border:1px solid #dedede;background:#fff;color:#272727;border-radius:20px;font-size:14px;font-weight:650;line-height:1.3;white-space:nowrap;transition:background .16s,border-color .16s}
+.jw-home .jw-recommended-tags>a>span{color:#718624;font-weight:800}
+.jw-home .jw-recommended-tags>a:hover,.jw-home .jw-recommended-tags>a:focus-visible{background:#d5f861;border-color:#d5f861;color:#20211f}
+@media(max-width:760px){.jw-home .jw-recommended-tags{justify-content:flex-start;gap:7px;margin-bottom:22px}.jw-home .jw-tag-label{flex-basis:100%;margin:0 0 1px}.jw-home .jw-recommended-tags>a{padding:7px 10px;font-size:13px;min-height:34px}}
