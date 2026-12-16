@@ -365,3 +365,8 @@ body .wordmark span svg,body .entry-logo>span svg{display:block;width:56%;height
  .next-landing .home-lecture-grid .home-lecture-copy h3{font-size:clamp(19px,1.7vw,25px);overflow-wrap:anywhere}
  .next-landing .home-lecture-grid .home-collection-action{margin-top:auto}
 }
+
+/* ---- launch readiness ---- */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;border-radius:8px;background:#173f30;color:#fff;font-size:14px;font-weight:600}
+.skip-link:focus{top:12px}
+body .notfound-main{text-align:left;max-width:600px}.notfound-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:26px}.notfound-links a:not(.entry-button){text-decoration:underline;text-underline-offset:4px;color:#2b362e;font-size:14px}
