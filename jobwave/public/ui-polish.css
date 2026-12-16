@@ -1,0 +1,75 @@
+/* JOBWAVE responsive UI layer. Scoped to existing page and card structures. */
+:root{--jw-card-gap:16px;--jw-card-radius:18px;--jw-card-line:#dce4de;--jw-focus:#237653;--jw-header-offset:112px}
+html{scroll-padding-top:var(--jw-header-offset)}
+body>header,body.guide-page>header,body>header.site-header,body>header.entry-header{
+ position:sticky;top:0;z-index:65;background:#f9faf8;border-bottom:1px solid #dce4de;
+ box-shadow:0 2px 12px rgba(20,48,34,.045);isolation:isolate
+}
+@supports(backdrop-filter:blur(12px)){body>header,body.guide-page>header,body>header.site-header,body>header.entry-header{background:rgba(249,250,248,.96);backdrop-filter:blur(14px)}}
+body>header>*{min-width:0}
+body>header nav{min-width:0}
+body>header nav :is(a,button,summary){min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+body>header nav a[aria-current=page],body>header nav button.active{color:#173f30;font-weight:700}
+body>header nav :is(a,button,summary):focus-visible{outline:2px solid var(--jw-focus);outline-offset:2px;border-radius:5px}
+.next-landing .home-service-list{border:0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--jw-card-gap)}
+.next-landing .home-service-list>li{min-width:0;display:flex}
+.next-landing .home-service-list a{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:22px;background:#fff;border:1px solid var(--jw-card-line);border-radius:var(--jw-card-radius);text-decoration:none;overflow-wrap:anywhere}
+.next-landing .home-service-list a>div{min-width:0;flex:1}
+.next-landing .home-service-list .home-collection-action{margin-top:auto;font-weight:650}
+.next-landing .home-service-list .home-service-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#eaf1e8;color:#173f30}
+.next-landing .home-lecture-grid{gap:var(--jw-card-gap);grid-template-columns:repeat(4,minmax(0,1fr))}
+.next-landing .home-lecture-grid .home-lecture-card,.next-landing .home-lecture-grid .home-lecture-card.is-featured{grid-column:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:stretch;min-width:0;border-radius:var(--jw-card-radius);overflow:hidden}
+.next-landing .home-lecture-grid .home-lecture-card img,.next-landing .home-lecture-grid .home-lecture-card.is-featured img{grid-row:1;width:100%;margin:0;border-radius:0;aspect-ratio:16/9;object-fit:contain}
+.next-landing .home-lecture-grid .home-lecture-copy{display:flex;flex-direction:column;min-width:0;padding:20px}
+.next-landing .home-lecture-grid .home-lecture-card h3{font-size:clamp(18px,1.65vw,25px);overflow-wrap:anywhere}
+.next-landing .home-lecture-grid .home-collection-action{margin-top:auto;padding-top:12px}
+#jobs,#savedJobs.jobs{display:grid;gap:12px;border-top:0;min-width:0}
+#jobs>.job,#savedJobs>.job{background:#fff;border:1px solid var(--jw-card-line);border-radius:var(--jw-card-radius);padding:20px;min-width:0}
+#jobs>.job>*,#savedJobs>.job>*{min-width:0}
+.job-title,.job-company,.job-meta,.job-tags,.job-extra{overflow-wrap:anywhere}
+.job-extra button{white-space:normal;text-align:right}
+.job-right small{overflow-wrap:anywhere}
+:where(.resource-grid,.resource-list-grid,.next-exam-grid,.lecture-grid,.role-grid,.assessment-entry-grid,.assessment-axes,.tool-grid,.lesson-grid)>*{min-width:0}
+:where(.home-lecture-card,.home-service-list a,.resource-card,.next-exam-card,.lecture-card,.role-card,.job,.assessment-entry-grid article,.tool-card){transition:transform 160ms ease,box-shadow 180ms ease,border-color 180ms ease}
+@media(hover:hover) and (pointer:fine){
+ :where(.home-lecture-card,.home-service-list a,.resource-card,.lecture-card,.role-card,.job,.assessment-entry-grid article,.tool-card):hover{transform:translateY(-3px);border-color:#abc5b0;box-shadow:0 8px 24px rgba(22,56,36,.09)}
+}
+:where(button,a.entry-button,a.primary,a.home-lecture-card,.home-service-list a):active{transform:scale(.985)}
+:where(button,a,select,input,textarea,summary):focus-visible{outline:2px solid var(--jw-focus);outline-offset:3px}
+.bookmark.saved{color:#1b6a47}
+#jobs[aria-busy=true]{pointer-events:none}
+.jw-skeleton{display:grid;grid-template-columns:44px minmax(0,1fr) 64px;gap:14px;padding:20px;min-height:142px;border:1px solid var(--jw-card-line);border-radius:var(--jw-card-radius);background:#fff;overflow:hidden}
+.jw-skeleton-mark,.jw-skeleton-line,.jw-skeleton-pill{display:block;border-radius:7px;background:linear-gradient(100deg,#e5ebe6 25%,#f2f5f2 46%,#e5ebe6 70%);background-size:240% 100%;animation:jw-skeleton 1.4s ease-in-out infinite}
+.jw-skeleton-mark{width:44px;height:44px;border-radius:12px}.jw-skeleton-line{height:12px;margin:0 0 12px}.jw-skeleton-line:nth-child(1){width:36%}.jw-skeleton-line:nth-child(2){width:90%;height:18px}.jw-skeleton-line:nth-child(3){width:65%}.jw-skeleton-pill{height:28px;align-self:start}
+@keyframes jw-skeleton{from{background-position:100% 0}to{background-position:-100% 0}}
+@media(max-width:1000px){.next-landing .home-lecture-grid,.next-landing .home-service-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ :root{--jw-card-gap:12px;--jw-card-radius:15px;--jw-header-offset:150px}
+ body>header.entry-header{padding:10px 14px 0;gap:6px 10px}
+ body>header.entry-header>nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+ body>header.entry-header>nav>a{font-size:11px;min-height:44px;padding:4px 1px;white-space:normal;word-break:keep-all}
+ body>header.entry-header>.entry-button{min-height:40px}
+ .next-landing .home-lecture-grid,.next-landing .home-service-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .next-landing .home-lecture-grid .home-lecture-copy{padding:12px}
+ .next-landing .home-service-list a{padding:14px;gap:9px}
+ .next-landing .home-service-list h3{font-size:17px}
+ .next-landing .home-service-list p{font-size:13px}
+ #jobs>.job,#savedJobs>.job{padding:14px;gap:10px;grid-template-columns:40px minmax(0,1fr) 55px}
+ .jw-skeleton{padding:14px;gap:10px;grid-template-columns:40px minmax(0,1fr) 55px}
+ .jw-skeleton-mark{width:40px;height:40px}
+}
+@media(max-width:350px){.next-landing .home-lecture-grid,.next-landing .home-service-list{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.jw-skeleton-mark,.jw-skeleton-line,.jw-skeleton-pill{animation:none;background:#e5ebe6}:where(.home-lecture-card,.home-service-list a,.resource-card,.next-exam-card,.lecture-card,.role-card,.job,.assessment-entry-grid article,.tool-card){transition:none!important;transform:none!important} :where(button,a.entry-button,a.primary):active{transform:none!important}}
+/* Keep the final service card aligned with the full row, rather than leaving empty columns. */
+@media(min-width:351px){
+ .next-landing .home-service-list>li:last-child{grid-column:1/-1}
+ .next-landing .home-service-list>li:last-child>a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center}
+ .next-landing .home-service-list>li:last-child .home-collection-action{margin:0}
+}
+@media(min-width:1001px){
+ body>header,body.guide-page>header,body>header.site-header,body>header.entry-header{width:100%;max-width:none;padding-inline:max(32px,calc((100% - 1200px)/2 + 32px))}
+}
+@media(min-width:351px) and (max-width:650px){
+ .next-landing .home-service-list>li:last-child>a{grid-template-columns:44px minmax(0,1fr)}
+ .next-landing .home-service-list>li:last-child .home-collection-action{grid-column:2}
+}
